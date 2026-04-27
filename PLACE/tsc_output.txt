@@ -1,0 +1,178 @@
+﻿New folder/app/dashboard/layout.tsx(5,28): error TS2307: Cannot find module '@/components/sidebar/app-sidebar' or its corresponding type declarations.
+New folder/app/dashboard/layout.tsx(6,47): error TS2307: Cannot find module '@/components/ui/sidebar' or its corresponding type declarations.
+New folder/app/dashboard/layout.tsx(7,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/dashboard/page.tsx(3,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/jobs/[id]/page.tsx(12,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/jobs/[id]/page.tsx(13,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/jobs/create/page.tsx(13,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/jobs/create/page.tsx(14,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/jobs/page.tsx(10,24): error TS2307: Cannot find module '@/components/ui/slider' or its corresponding type declarations.
+New folder/app/jobs/page.tsx(11,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/jobs/page.tsx(12,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/layout.tsx(5,31): error TS2307: Cannot find module '@/components/theme-provider' or its corresponding type declarations.
+New folder/app/layout.tsx(7,30): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/layout.tsx(8,32): error TS2307: Cannot find module '@/components/motion-provider' or its corresponding type declarations.
+New folder/app/login/page.tsx(11,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/login/page.tsx(12,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/messages/page.tsx(10,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/messages/page.tsx(11,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/messages/page.tsx(12,33): error TS2307: Cannot find module '@/components/dashboard-header' or its corresponding type declarations.
+New folder/app/onboarding/page.tsx(12,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/onboarding/page.tsx(13,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/page.tsx(6,31): error TS2307: Cannot find module '@/components/landing-header' or its corresponding type declarations.
+New folder/app/page.tsx(7,10): error TS2614: Module '"@/components/footer"' has no exported member 'Footer'. Did you mean to use 'import Footer from "@/components/footer"' instead?
+New folder/app/page.tsx(7,24): error TS1261: Already included file name 'C:/Users/kevin/Desktop/New folder/PLACE/src/components/footer.tsx' differs from file name 'C:/Users/kevin/Desktop/New folder/PLACE/src/components/Footer.tsx' only in casing.
+  The file is in the program because:
+    Imported via "@/components/footer" from file 'C:/Users/kevin/Desktop/New folder/PLACE/New folder/app/page.tsx'
+    Imported via '@/components/Footer' from file 'C:/Users/kevin/Desktop/New folder/PLACE/src/app/page.tsx'
+    Matched by include pattern '**/*.tsx' in 'C:/Users/kevin/Desktop/New folder/PLACE/tsconfig.json'
+New folder/app/profile/page.tsx(12,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/profile/page.tsx(13,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/app/profile/page.tsx(14,33): error TS2307: Cannot find module '@/components/dashboard-header' or its corresponding type declarations.
+New folder/app/signup/page.tsx(12,44): error TS2307: Cannot find module '@/components/ui/radio-group' or its corresponding type declarations.
+New folder/app/signup/page.tsx(14,26): error TS2307: Cannot find module '@/components/ui/use-toast' or its corresponding type declarations.
+New folder/app/signup/page.tsx(15,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/components/auth-provider.tsx(6,26): error TS2307: Cannot find module '@/lib/supabaseClient' or its corresponding type declarations.
+New folder/components/auth-provider.tsx(66,11): error TS2322: Type 'string | undefined' is not assignable to type 'string | null'.
+  Type 'undefined' is not assignable to type 'string | null'.
+New folder/components/dashboard-header.tsx(11,3): error TS2724: '"@/components/ui/dropdown-menu"' has no exported member named 'DropdownMenuLabel'. Did you mean 'DropdownMenu'?
+New folder/components/dashboard-header.tsx(16,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/components/sidebar/app-sidebar.tsx(3,25): error TS2307: Cannot find module '@/components/auth-provider' or its corresponding type declarations.
+New folder/components/sidebar/app-sidebar.tsx(14,8): error TS2307: Cannot find module '@/components/ui/sidebar' or its corresponding type declarations.
+New folder/components/sidebar/search-form.tsx(7,65): error TS2307: Cannot find module '@/components/ui/sidebar' or its corresponding type declarations.
+New folder/components/ui/accordion.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-accordion' or its corresponding type declarations.
+New folder/components/ui/alert-dialog.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-alert-dialog' or its corresponding type declarations.
+New folder/components/ui/alert-dialog.tsx(7,10): error TS2459: Module '"@/components/ui/button"' declares 'buttonVariants' locally, but it is not exported.
+New folder/components/ui/aspect-ratio.tsx(3,39): error TS2307: Cannot find module '@radix-ui/react-aspect-ratio' or its corresponding type declarations.
+New folder/components/ui/avatar.tsx(4,34): error TS2307: Cannot find module '@radix-ui/react-avatar' or its corresponding type declarations.
+New folder/components/ui/calendar.tsx(5,27): error TS2307: Cannot find module 'react-day-picker' or its corresponding type declarations.
+New folder/components/ui/calendar.tsx(8,10): error TS2459: Module '"@/components/ui/button"' declares 'buttonVariants' locally, but it is not exported.
+New folder/components/ui/carousel.tsx(6,8): error TS2307: Cannot find module 'embla-carousel-react' or its corresponding type declarations.
+New folder/components/ui/chart.tsx(212,29): error TS2345: Argument of type '{ "h-2.5 w-2.5": boolean; "w-1": boolean; "w-0 border-[1.5px] border-dashed bg-transparent": boolean; "my-0.5": boolean; }' is not assignable to parameter of type 'string | false | null | undefined'.
+New folder/components/ui/collapsible.tsx(3,39): error TS2307: Cannot find module '@radix-ui/react-collapsible' or its corresponding type declarations.
+New folder/components/ui/command.tsx(5,45): error TS2307: Cannot find module 'cmdk' or its corresponding type declarations.
+New folder/components/ui/context-menu.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-context-menu' or its corresponding type declarations.
+New folder/components/ui/drawer.tsx(4,43): error TS2307: Cannot find module 'vaul' or its corresponding type declarations.
+New folder/components/ui/hover-card.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-hover-card' or its corresponding type declarations.
+New folder/components/ui/input-otp.tsx(4,43): error TS2307: Cannot find module 'input-otp' or its corresponding type declarations.
+New folder/components/ui/input-otp.tsx(38,44): error TS18047: 'inputOTPContext' is possibly 'null'.
+New folder/components/ui/input-otp.tsx(38,60): error TS2339: Property 'slots' does not exist on type 'string | number | boolean | ServerContextJSONArray | { [key: string]: ServerContextJSONValue; }'.
+  Property 'slots' does not exist on type 'string'.
+New folder/components/ui/menubar.tsx(4,35): error TS2307: Cannot find module '@radix-ui/react-menubar' or its corresponding type declarations.
+New folder/components/ui/navigation-menu.tsx(2,42): error TS2307: Cannot find module '@radix-ui/react-navigation-menu' or its corresponding type declarations.
+New folder/components/ui/pagination.tsx(5,23): error TS2459: Module '"@/components/ui/button"' declares 'buttonVariants' locally, but it is not exported.
+New folder/components/ui/popover.tsx(4,35): error TS2307: Cannot find module '@radix-ui/react-popover' or its corresponding type declarations.
+New folder/components/ui/progress.tsx(4,36): error TS2307: Cannot find module '@radix-ui/react-progress' or its corresponding type declarations.
+New folder/components/ui/radio-group.tsx(4,38): error TS2307: Cannot find module '@radix-ui/react-radio-group' or its corresponding type declarations.
+New folder/components/ui/resizable.tsx(4,37): error TS2307: Cannot find module 'react-resizable-panels' or its corresponding type declarations.
+New folder/components/ui/scroll-area.tsx(4,38): error TS2307: Cannot find module '@radix-ui/react-scroll-area' or its corresponding type declarations.
+New folder/components/ui/separator.tsx(4,37): error TS2307: Cannot find module '@radix-ui/react-separator' or its corresponding type declarations.
+New folder/components/ui/sidebar.tsx(8,29): error TS2307: Cannot find module '@/hooks/use-mobile' or its corresponding type declarations.
+New folder/components/ui/sidebar.tsx(13,37): error TS2307: Cannot find module '@/components/ui/sheet' or its corresponding type declarations.
+New folder/components/ui/sidebar.tsx(20,8): error TS2307: Cannot find module '@/components/ui/tooltip' or its corresponding type declarations.
+New folder/components/ui/slider.tsx(4,34): error TS2307: Cannot find module '@radix-ui/react-slider' or its corresponding type declarations.
+New folder/components/ui/toggle-group.tsx(4,39): error TS2307: Cannot find module '@radix-ui/react-toggle-group' or its corresponding type declarations.
+New folder/components/ui/toggle-group.tsx(8,32): error TS2307: Cannot find module '@/components/ui/toggle' or its corresponding type declarations.
+New folder/components/ui/toggle.tsx(4,34): error TS2307: Cannot find module '@radix-ui/react-toggle' or its corresponding type declarations.
+New folder/components/ui/tooltip.tsx(4,35): error TS2307: Cannot find module '@radix-ui/react-tooltip' or its corresponding type declarations.
+New folder/lib/utils.ts(2,25): error TS2307: Cannot find module 'tailwind-merge' or its corresponding type declarations.
+src/app/dashboard/page.tsx(303,23): error TS2561: Object literal may only specify known properties, but 'waiting_approval_count' does not exist in type '{ total_count: number; awaiting_approval_count?: number | undefined; in_revision_count?: number | undefined; avg_pending_days?: number | undefined; }'. Did you mean to write 'awaiting_approval_count'?
+src/app/dashboard/page.tsx(309,23): error TS2353: Object literal may only specify known properties, and 'completed_this_month' does not exist in type '{ total_count: number; completed_on_time_count?: number | undefined; completed_late_count?: number | undefined; avg_completion_time_days?: number | undefined; }'.
+src/app/jobs/page.tsx(140,8): error TS2304: Cannot find name 'Sidebar'.
+src/app/login/page.tsx(22,22): error TS2339: Property 'message' does not exist on type '{}'.
+src/app/page.tsx(4,20): error TS1149: File name 'C:/Users/kevin/Desktop/New folder/PLACE/src/components/Footer.tsx' differs from already included file name 'C:/Users/kevin/Desktop/New folder/PLACE/src/components/footer.tsx' only in casing.
+  The file is in the program because:
+    Imported via "@/components/footer" from file 'C:/Users/kevin/Desktop/New folder/PLACE/New folder/app/page.tsx'
+    Imported via '@/components/Footer' from file 'C:/Users/kevin/Desktop/New folder/PLACE/src/app/page.tsx'
+    Matched by include pattern '**/*.tsx' in 'C:/Users/kevin/Desktop/New folder/PLACE/tsconfig.json'
+src/components/job-management/JobEditHistory.tsx(220,67): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/components/job-management/JobEditHistory.tsx(227,76): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/components/job-management/JobEditHistory.tsx(243,82): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/components/job-management/JobEditHistory.tsx(252,82): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/hooks/useJobValidation.ts(148,20): error TS2345: Argument of type '(field: keyof JobFormData, value: unknown) => Promise<void>' is not assignable to parameter of type '(...args: unknown[]) => unknown'.
+  Types of parameters 'field' and 'args' are incompatible.
+    Type 'unknown' is not assignable to type 'keyof JobFormData'.
+src/hooks/useJobValidation.ts(204,5): error TS2322: Type '((...args: unknown[]) => unknown) & { cancel: () => void; }' is not assignable to type '(field: keyof JobFormData, value: unknown) => Promise<void>'.
+  Type 'unknown' is not assignable to type 'Promise<void>'.
+src/services/applicationService.ts(68,7): error TS2322: Type '{ cover_letter: string | null; created_at: string; id: string; job_id: string; portfolio_links: string[] | null; proposed_rate: number | null; status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; updated_at: string; user_id: string; users: SelectQueryError<...>; }[]' is not assignable to type 'Application[]'.
+  Type '{ cover_letter: string | null; created_at: string; id: string; job_id: string; portfolio_links: string[] | null; proposed_rate: number | null; status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; updated_at: string; user_id: string; users: SelectQueryError<...>; }' is missing the following properties from type 'Application': proposal, proposed_budget, proposed_timeline
+src/services/applicationService.ts(157,31): error TS2739: Type '{ cover_letter: string | null; created_at: string; id: string; job_id: string; portfolio_links: string[] | null; proposed_rate: number | null; status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; updated_at: string; user_id: string; users: SelectQueryError<...>; }' is missing the following properties from type 'Application': proposal, proposed_budget, proposed_timeline
+src/services/applicationService.ts(244,31): error TS2739: Type '{ cover_letter: string | null; created_at: string; id: string; job_id: string; portfolio_links: string[] | null; proposed_rate: number | null; status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; updated_at: string; user_id: string; users: SelectQueryError<...>; }' is missing the following properties from type 'Application': proposal, proposed_budget, proposed_timeline
+src/services/applicationService.ts(574,31): error TS2739: Type '{ cover_letter: string | null; created_at: string; id: string; job_id: string; portfolio_links: string[] | null; proposed_rate: number | null; status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; updated_at: string; user_id: string; users: SelectQueryError<...>; }' is missing the following properties from type 'Application': proposal, proposed_budget, proposed_timeline
+src/services/applicationStatusService.ts(390,43): error TS2345: Argument of type '{ application_id: string; job_applications: { job_id: string; jobs: { title: string; }; users: { display_name: string; }; }; }' is not assignable to parameter of type 'ApplicationStatusHistoryEntry'.
+  Type '{ application_id: string; job_applications: { job_id: string; jobs: { title: string; }; users: { display_name: string; }; }; }' is missing the following properties from type 'ApplicationStatusHistoryEntry': id, old_status, new_status, changed_by, and 2 more.
+src/services/applicationStatusService.ts(440,11): error TS2322: Type 'string' is not assignable to type '"pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired" | undefined'.
+src/services/jobDeletionService.ts(112,17): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(relation: "application_status_history" | "job_applications" | "users" | "auth_rate_limits" | "connections" | "jobs" | "job_edit_history" | "job_status_history" | "skills" | "notifications" | "products" | "reviews" | "user_skills"): PostgrestQueryBuilder<...>', gave the following error.
+    Argument of type '"payments"' is not assignable to parameter of type '"application_status_history" | "job_applications" | "users" | "auth_rate_limits" | "connections" | "jobs" | "job_edit_history" | "job_status_history" | "skills" | "notifications" | "products" | "reviews" | "user_skills"'.
+  Overload 2 of 2, '(relation: never): PostgrestQueryBuilder<{ Tables: { application_status_history: { Row: { application_id: string; changed_by: string | null; created_at: string; id: string; new_status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; old_status: "pending" | ... 5 more ... | null; reason: string | null; }; Insert: { ...; }; Update: { ...; }; Relationships: [...]; }; ... 11 more ...; users: { ...; }; }; Views: {}; Functions: { ...; }; Enums: { ...; }; CompositeTypes: {}; }, never, never, never>', gave the following error.
+    Argument of type '"payments"' is not assignable to parameter of type 'never'.
+src/services/jobDeletionService.ts(283,44): error TS2345: Argument of type '{ assigned_to: string | null; created_at: string | null; creator_id: string; deadline: string; deleted_at: string | null; description: string; id: string; job_length: string | null; last_edited_at: string | null; ... 9 more ...; job_applications: { ...; }[]; }' is not assignable to parameter of type '{ id: string; title: string; assigned_to?: string | undefined; job_applications?: { status: string; user_id: string; }[] | undefined; }'.
+  Types of property 'assigned_to' are incompatible.
+    Type 'string | null' is not assignable to type 'string | undefined'.
+      Type 'null' is not assignable to type 'string | undefined'.
+src/services/jobDeletionService.ts(350,44): error TS2345: Argument of type '{ assigned_to: string | null; created_at: string | null; creator_id: string; deadline: string; deleted_at: string | null; description: string; id: string; job_length: string | null; last_edited_at: string | null; ... 9 more ...; job_applications: { ...; }[]; }' is not assignable to parameter of type '{ id: string; title: string; assigned_to?: string | undefined; job_applications?: { status: string; user_id: string; }[] | undefined; }'.
+  Types of property 'assigned_to' are incompatible.
+    Type 'string | null' is not assignable to type 'string | undefined'.
+      Type 'null' is not assignable to type 'string | undefined'.
+src/services/jobDeletionService.ts(493,21): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(relation: "application_status_history" | "job_applications" | "users" | "auth_rate_limits" | "connections" | "jobs" | "job_edit_history" | "job_status_history" | "skills" | "notifications" | "products" | "reviews" | "user_skills"): PostgrestQueryBuilder<...>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type '"application_status_history" | "job_applications" | "users" | "auth_rate_limits" | "connections" | "jobs" | "job_edit_history" | "job_status_history" | "skills" | "notifications" | "products" | "reviews" | "user_skills"'.
+  Overload 2 of 2, '(relation: never): PostgrestQueryBuilder<{ Tables: { application_status_history: { Row: { application_id: string; changed_by: string | null; created_at: string; id: string; new_status: "pending" | "under_review" | "accepted" | "rejected" | "withdrawn" | "expired"; old_status: "pending" | ... 5 more ... | null; reason: string | null; }; Insert: { ...; }; Update: { ...; }; Relationships: [...]; }; ... 11 more ...; users: { ...; }; }; Views: {}; Functions: { ...; }; Enums: { ...; }; CompositeTypes: {}; }, never, never, never>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'never'.
+src/services/jobDeletionService.ts(577,13): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(values: { created_at?: string | undefined; data?: Json | undefined; id?: string | undefined; message: string; read_at?: string | null | undefined; title: string; type: string; user_id: string; }, options?: { ...; } | undefined): PostgrestFilterBuilder<...>', gave the following error.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(values: { created_at?: string | undefined; data?: Json | undefined; id?: string | undefined; message: string; read_at?: string | null | undefined; title: string; type: string; user_id: string; }[], options?: { ...; } | undefined): PostgrestFilterBuilder<...>', gave the following error.
+    Object literal may only specify known properties, and 'user_id' does not exist in type '{ created_at?: string | undefined; data?: Json | undefined; id?: string | undefined; message: string; read_at?: string | null | undefined; title: string; type: string; user_id: string; }[]'.
+supabase/functions/assign-job/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/assign-job/index.ts(2,30): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/assign-job/index.ts(16,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/assign-job/index.ts(17,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/assign-role/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/assign-role/index.ts(2,36): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/assign-role/index.ts(27,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/assign-role/index.ts(28,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/create-job/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/create-job/index.ts(2,30): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/create-job/index.ts(9,14): error TS7006: Parameter 'req' implicitly has an 'any' type.
+supabase/functions/create-job/index.ts(15,9): error TS2304: Cannot find name 'Deno'.
+supabase/functions/create-job/index.ts(16,9): error TS2304: Cannot find name 'Deno'.
+supabase/functions/create-job/index.ts(78,54): error TS7006: Parameter 's' implicitly has an 'any' type.
+supabase/functions/create-job/index.ts(79,55): error TS7006: Parameter 's' implicitly has an 'any' type.
+supabase/functions/create-job/index.ts(88,51): error TS7006: Parameter 's' implicitly has an 'any' type.
+supabase/functions/get-job-applications/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/get-job-applications/index.ts(2,46): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/get-job-applications/index.ts(77,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-job-applications/index.ts(78,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-job-details/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/get-job-details/index.ts(2,46): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/get-job-details/index.ts(15,5): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-job-details/index.ts(16,5): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-user-dashboard/index.ts(1,46): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/get-user-dashboard/index.ts(314,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-user-dashboard/index.ts(315,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-user-dashboard/index.ts(527,57): error TS7006: Parameter 'stats' implicitly has an 'any' type.
+supabase/functions/get-user-dashboard/index.ts(527,64): error TS7006: Parameter 'job' implicitly has an 'any' type.
+supabase/functions/get-user-dashboard/index.ts(669,1): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-user-data/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/get-user-data/index.ts(2,30): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/get-user-data/index.ts(16,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/get-user-data/index.ts(17,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/manage-reviews/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/manage-reviews/index.ts(2,30): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/manage-reviews/index.ts(16,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/manage-reviews/index.ts(17,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/submit-application/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/submit-application/index.ts(2,46): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/submit-application/index.ts(70,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/submit-application/index.ts(71,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/update-application-status/index.ts(1,23): error TS2307: Cannot find module 'https://deno.land/std@0.168.0/http/server.ts' or its corresponding type declarations.
+supabase/functions/update-application-status/index.ts(2,30): error TS2307: Cannot find module 'https://esm.sh/@supabase/supabase-js@2.39.0' or its corresponding type declarations.
+supabase/functions/update-application-status/index.ts(18,7): error TS2304: Cannot find name 'Deno'.
+supabase/functions/update-application-status/index.ts(19,7): error TS2304: Cannot find name 'Deno'.

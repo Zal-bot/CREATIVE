@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Management Preview</title>
+    <style>
+        :root {
+            --background: #000000;
+            --foreground: #d1d5db; /* gray-300 Tailwind */
+            --muted-foreground: #9ca3af; /* gray-400 Tailwind */
+            
+            /* Card specific - matching image */
+            --card-background: #11101d; /* Sampled from image: very dark purple/blue */
+            --card-border: #232136; /* Sampled from image: slightly lighter for subtle definition */
+
+            /* Buttons - matching image */
+            --button-accept-bg: #E5E7EB; /* gray-200 (light gray) */
+            --button-accept-text: #1F2937; /* gray-800 (dark text) */
+
+            --button-reject-bg: #D92D20; /* A common "destructive" red, slightly darker than pure EF4444 */
+            --button-reject-text: #FEF3F2; /* Lighter red for text on dark red bg */
+
+            --button-pending-bg: #374151; /* gray-700 */
+            --button-pending-text: #F3F4F6; /* gray-100 */
+            
+            /* Status Badges - Text and Border usually same color, BG is semi-transparent version of it */
+            /* Using colors consistent with the image */
+            --status-open-text: #34d399; /* emerald-400 */
+            --status-open-bg: rgba(52, 211, 153, 0.1);
+            --status-open-border: rgba(52, 211, 153, 0.2);
+
+            --status-accepted-text: #34d399; /* emerald-400 */
+            --status-accepted-bg: rgba(52, 211, 153, 0.1);
+            --status-accepted-border: rgba(52, 211, 153, 0.2);
+
+            --status-pending-text: #fbbf24; /* amber-400 */
+            --status-pending-bg: rgba(251, 191, 36, 0.1);
+            --status-pending-border: rgba(251, 191, 36, 0.2);
+
+            --status-rejected-text: #f87171; /* red-400 */
+            --status-rejected-bg: rgba(248, 113, 113, 0.1);
+            --status-rejected-border: rgba(248, 113, 113, 0.2);
+
+            /* Skill Badges - matching image */
+            --skill-badge-bg: #2B2846; /* Sampled from image */
+            --skill-badge-text: #A09DCC; /* Sampled from image */
+            
+            /* Avatar placeholder - matching image */
+            --avatar-bg: #27273a; 
+            --avatar-text: #9ca3af; /* muted-foreground */
+
+            --border-radius: 0.5rem; 
+            --badge-radius: 9999px; /* Pill shaped like in image */
+            --badge-padding: 0.125rem 0.625rem; /* py-0.5 px-2.5 - for tighter badges */
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            margin: 0;
+            padding: 2rem;
+            font-size: 14px; /* Base font size matching image's density */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            margin-bottom: 0.75rem; /* Reduced margin */
+            font-size: 0.875rem; /* 14px */
+        }
+        .back-link:hover {
+            color: var(--foreground);
+        }
+
+        .page-header h1 {
+            font-size: 1.5rem; /* text-2xl, approx 24px */
+            font-weight: 600; /* semibold */
+            margin-bottom: 1.5rem; /* Reduced margin */
+            color: var(--foreground);
+        }
+
+        /* --- Job Details Section --- */
+        .job-details-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 1.25rem; /* p-5, slightly less padding */
+            margin-bottom: 2rem; /* mb-8 */
+        }
+
+        .job-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.125rem; /* text-lg, approx 18px */
+            font-weight: 600; /* semibold */
+            color: var(--foreground);
+        }
+        
+        .job-status { /* For "open" badge */
+            font-size: 0.75rem; /* text-xs, approx 12px */
+            padding: var(--badge-padding);
+            border-radius: var(--badge-radius);
+            font-weight: 500; /* medium */
+            line-height: 1.25rem; /* For vertical alignment if needed */
+        }
+        .job-status.open {
+            background-color: var(--status-open-bg);
+            color: var(--status-open-text);
+            border: 1px solid var(--status-open-border);
+        }
+        
+        .job-details-content .detail-item {
+            margin-bottom: 0.75rem;
+        }
+        .job-details-content .detail-item strong.label { /* For labels like "Budget Range:" */
+            color: var(--foreground);
+            display: block;
+            margin-bottom: 0.125rem; /* Reduced space */
+            font-size: 0.875rem; /* 14px */
+            font-weight: 400; /* normal */
+        }
+        .job-details-content .detail-item .value { /* For values like "$2000 - $3500" */
+            font-size: 0.875rem; /* 14px */
+            color: var(--foreground);
+            font-weight: 400; /* normal */
+        }
+        .job-details-content .detail-item p.description-text,
+        .job-details-content .detail-item ul.responsibilities-list {
+            font-size: 0.875rem; /* 14px */
+            color: var(--muted-foreground);
+            line-height: 1.5;
+            margin-top: 0.25rem;
+        }
+        .job-details-content .detail-item ul.responsibilities-list {
+            padding-left: 1.25rem; /* indent list */
+            list-style: disc;
+        }
+        .job-details-content .detail-item ul.responsibilities-list li {
+            margin-bottom: 0.25rem;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+        .skill-badge {
+            background-color: var(--skill-badge-bg);
+            color: var(--skill-badge-text);
+            padding: var(--badge-padding);
+            border-radius: var(--badge-radius);
+            font-size: 0.75rem; /* 12px */
+            font-weight: 500; /* medium */
+        }
+
+        /* --- Applications Section --- */
+        .applications-header {
+            font-size: 1.25rem; /* text-xl, approx 20px */
+            font-weight: 600; /* semibold */
+            margin-bottom: 1rem;
+            color: var(--foreground);
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Slightly smaller min card width */
+            gap: 1.25rem; /* Reduced gap */
+        }
+
+        .application-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 1rem; /* p-4, less padding for denser look */
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem; 
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start; 
+            gap: 0.75rem; 
+        }
+
+        .avatar {
+            width: 40px; /* w-10 */
+            height: 40px; /* h-10 */
+            border-radius: 9999px; /* rounded-full */
+            background-color: var(--avatar-bg);
+            color: var(--avatar-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500; /* medium */
+            font-size: 0.875rem; /* 14px */
+            flex-shrink: 0;
+            overflow: hidden; 
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .applicant-info {
+            flex-grow: 1;
+        }
+
+        .applicant-name {
+            font-size: 1rem; /* 16px */
+            font-weight: 500; /* medium */
+            color: var(--foreground);
+            margin: 0 0 0.125rem;
+        }
+
+        .applicant-email {
+            font-size: 0.75rem; /* 12px */
+            color: var(--muted-foreground);
+            margin: 0 0 0.25rem;
+        }
+        
+        .applicant-offer {
+            font-size: 0.75rem; /* 12px */
+            color: var(--foreground);
+            font-weight: 500; /* medium (image offer text is not super bold) */
+            margin: 0;
+        }
+
+        .status-badge-container {
+            flex-shrink: 0;
+            margin-top: 0.125rem; /* Align better with name */
+        }
+        .status-badge {
+            font-size: 0.75rem; /* 12px */
+            padding: var(--badge-padding);
+            border-radius: var(--badge-radius); /* Pill shape */
+            font-weight: 500; /* medium */
+            border: 1px solid transparent; /* Base border */
+            line-height: 1.25rem; /* Match job status badge */
+        }
+        .status-pending {
+            background-color: var(--status-pending-bg);
+            color: var(--status-pending-text);
+            border-color: var(--status-pending-border);
+        }
+        .status-accepted {
+            background-color: var(--status-accepted-bg);
+            color: var(--status-accepted-text);
+            border-color: var(--status-accepted-border);
+        }
+        .status-rejected {
+            background-color: var(--status-rejected-bg);
+            color: var(--status-rejected-text);
+            border-color: var(--status-rejected-border);
+        }
+
+        .card-content .applicant-message {
+            font-size: 0.875rem; /* 14px */
+            color: var(--muted-foreground);
+            line-height: 1.4; /* Tighter line height */
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3; 
+            -webkit-box-orient: vertical;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 0.5rem; /* space-x-2 */
+            margin-top: auto; 
+            padding-top: 0.75rem; 
+            border-top: 1px solid var(--card-border);
+        }
+
+        .button {
+            padding: 0.375rem 0.75rem; /* py-1.5 px-3 (6px 12px) */
+            border-radius: 0.375rem; /* rounded-md */
+            font-size: 0.75rem; /* text-xs, 12px - matches image buttons better */
+            font-weight: 500; /* medium */
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+            line-height: 1.25rem; /* Ensure text is centered */
+        }
+        .button:hover {
+            opacity: 0.9;
+        }
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .button-accept {
+            background-color: var(--button-accept-bg);
+            color: var(--button-accept-text);
+        }
+        .button-reject {
+            background-color: var(--button-reject-bg);
+            color: var(--button-reject-text);
+        }
+        .button-pending {
+            background-color: var(--button-pending-bg);
+            color: var(--button-pending-text);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="#" class="back-link">← Back to My Jobs</a>
+        <div class="page-header">
+            <h1>Manage Applications for: Senior Video Editor - Freelance Project</h1>
+        </div>
+
+        <div class="job-details-card">
+            <div class="job-details-header">
+                <div>
+                    <h2 class="job-title">Senior Video Editor - Freelance Project</h2>
+                </div>
+                <span class="job-status open">open</span>
+            </div>
+            <div class="job-details-content">
+                <div class="detail-item">
+                    <strong class="label">Budget Range:</strong>
+                    <span class="value">$2000 - $3500</span>
+                </div>
+                <div class="detail-item">
+                    <strong class="label">Skills Required:</strong>
+                    <div class="skills-list">
+                        <span class="skill-badge">Premiere Pro</span>
+                        <span class="skill-badge">After Effects</span>
+                        <span class="skill-badge">Color Grading</span>
+                        <span class="skill-badge">Storytelling</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <strong class="label">Description:</strong>
+                    <p class="description-text">We are looking for a highly skilled Senior Video Editor for an exciting freelance project. The ideal candidate will have a strong portfolio showcasing creative storytelling and technical proficiency in Adobe Creative Suite. This project involves editing a series of short promotional videos for a new tech product.</p>
+                </div>
+                <div class="detail-item">
+                    <strong class="label">Key Responsibilities:</strong>
+                    <ul class="responsibilities-list">
+                        <li>Edit raw footage into polished, engaging videos.</li>
+                        <li>Implement color correction and grading.</li>
+                        <li>Add motion graphics and visual effects as needed.</li>
+                        <li>Collaborate with the creative team to ensure vision alignment.</li>
+                        <li>Deliver final videos in various formats for web and social media.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="applications-header">Applications Received (4)</h2>
+        <div class="applications-grid">
+            <!-- Application Card 1: Pending -->
+            <div class="application-card">
+                <div class="card-header">
+                    <div class="avatar">AW</div>
+                    <div class="applicant-info">
+                        <h3 class="applicant-name">Alice Wonderland</h3>
+                        <p class="applicant-email">alice.w@example.com</p>
+                        <p class="applicant-offer">Proposed Offer: $2800</p>
+                    </div>
+                    <div class="status-badge-container">
+                        <span class="status-badge status-pending">Pending</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="applicant-message">
+                        I'm very excited about this opportunity and believe my skills in narrative storytelling and advanced color grading make me a strong candidate. My portfolio, which I've attached, further details my experience with projects similar to this one. I am available to start immediately.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <button class="button button-accept">Accept</button>
+                    <button class="button button-reject">Reject</button>
+                    <button class="button button-pending">Set to Pending</button>
+                </div>
+            </div>
+
+            <!-- Application Card 2: Accepted -->
+            <div class="application-card">
+                <div class="card-header">
+                    <div class="avatar">
+                         <!-- Using initials as per the provided screenshot for "Bob The Builder" where it shows "The" -->
+                        BB
+                    </div>
+                    <div class="applicant-info">
+                        <h3 class="applicant-name">Bob The Builder</h3>
+                        <p class="applicant-email">bob.b@example.com</p>
+                        <p class="applicant-offer">Proposed Offer: $3200</p>
+                    </div>
+                    <div class="status-badge-container">
+                        <span class="status-badge status-accepted">Accepted</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="applicant-message">
+                        Can we fix it? Yes, we can! My expertise in After Effects and motion graphics, combined with a keen eye for detail, will ensure your promotional videos are top-notch. I am confident I can deliver exceptional results within your timeline.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <button class="button button-accept" disabled>Accept</button>
+                    <button class="button button-reject">Reject</button>
+                    <button class="button button-pending">Set to Pending</button>
+                </div>
+            </div>
+
+            <!-- Application Card 3: Rejected -->
+            <div class="application-card">
+                <div class="card-header">
+                    <div class="avatar">CB</div>
+                    <div class="applicant-info">
+                        <h3 class="applicant-name">Charlie Brown</h3>
+                        <p class="applicant-email">charlie.b@example.com</p>
+                        <p class="applicant-offer">Proposed Offer: $2200</p>
+                    </div>
+                    <div class="status-badge-container">
+                        <span class="status-badge status-rejected">Rejected</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="applicant-message">
+                        Good grief! I'd love to work on this project. While my primary experience is in documentary filmmaking, I'm eager to expand into promotional content and believe my storytelling skills are highly transferable. I'm a fast learner.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <button class="button button-accept">Accept</button>
+                    <button class="button button-reject" disabled>Reject</button>
+                    <button class="button button-pending">Set to Pending</button>
+                </div>
+            </div>
+            
+            <!-- Application Card 4: Pending (No Profile Pic, shorter message) -->
+            <div class="application-card">
+                <div class="card-header">
+                    <div class="avatar">DP</div>
+                    <div class="applicant-info">
+                        <h3 class="applicant-name">Diana Prince</h3>
+                        <p class="applicant-email">diana.p@example.com</p>
+                        <p class="applicant-offer">Proposed Offer: $3500</p>
+                    </div>
+                    <div class="status-badge-container">
+                        <span class="status-badge status-pending">Pending</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="applicant-message">
+                        My skills in video editing are unparalleled. I can deliver a superior product.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <button class="button button-accept">Accept</button>
+                    <button class="button button-reject">Reject</button>
+                    <button class="button button-pending">Set to Pending</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

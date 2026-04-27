@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accessibility utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible improvements */
+.focus-visible:focus {
+  outline: 2px solid theme('colors.blue.500');
+  outline-offset: 2px;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  /* Original RGB variables */
+  --foreground-rgb: 0, 0, 0; /* Default black text for light mode */
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+
+  /* Shadcn/UI Light Mode Variables */
+  --background: 0 0% 98%; /* Changed to very light gray for contrast */
+  --foreground: 222.2 84% 4.9%; /* Default dark text for components on light background */
+
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  --card: 0 0% 100%; /* Remains white for light mode */
+  --card-foreground: 222.2 84% 4.9%;
+
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --ring: 215 20.2% 65.1%; /* Adjusted from a common light theme for better visibility */
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --foreground-rgb: 255, 255, 255;
+
+  /* Shadcn/UI Dark Mode Variables - Adjusted for dark gray cards */
+  --background: 224 71% 4%; /* Deep charcoal page background */
+  --foreground: 210 40% 98%; 
+
+  --muted: 224 30% 17.5%; /* Adjusted muted to match new gray scheme */
+  --muted-foreground: 215 20.2% 65.1%;
+
+  --popover: 224 30% 15%; /* Dark gray popover */
+  --popover-foreground: 210 40% 98%;
+
+  --card: 224 30% 15%; /* Dark gray card background (less blue) */
+  --card-foreground: 210 40% 98%; 
+
+  --border: 224 30% 10%; /* Dark gray border */
+  --input: 224 30% 10%; /* Dark gray input border */
+
+  --primary: 210 40% 98%;
+  --primary-foreground: 224 30% 10%; /* Adjusted primary foreground for new scheme if needed */
+
+  --secondary: 224 30% 17.5%; /* Dark gray secondary elements */
+  --secondary-foreground: 210 40% 98%;
+
+  --accent: 224 30% 17.5%; /* Dark gray accent elements */
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62.8% 30.6%; /* Keep destructive distinct, or adjust if needed */
+  --destructive-foreground: 210 40% 98%;
+
+  --ring: 216 12.2% 83.9%; 
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  /* The background is better handled by ThemeProvider and Tailwind dark: classes on main elements */
+  /* background: rgb(var(--background-end-rgb)); */
+  /* Consider changing to:
+     background-color: hsl(var(--background));
+     color: hsl(var(--foreground));
+     if you fully migrate to Shadcn's HSL variables for body styling.
+     For now, the --foreground-rgb override in .dark should fix immediate text visibility.
+  */
+}
+
+/* Animation for the pulsing effect */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Animation for the ping effect */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Custom animations for the orbital timeline */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.duration-700 {
+  transition-duration: 700ms;
+}
+
+.duration-1000 {
+  transition-duration: 1000ms;
+}
+
+/* Backdrop blur */
+.backdrop-blur-lg {
+  -webkit-backdrop-filter: blur(16px); /* Added for Safari support */
+  backdrop-filter: blur(16px);
+}
+
+/* Custom gradients */
+.bg-gradient-orbital {
+  background: linear-gradient(to bottom right, #6366f1, #3b82f6, #14b8a6);
+}
+
+/* Z-index utilities */
+.z-10 {
+  z-index: 10;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+/* Custom shadows */
+.shadow-orbital {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Custom transforms */
+.scale-125 {
+  transform: scale(1.25);
+}
+
+.scale-150 {
+  transform: scale(1.5);
+}
+
+/* Custom opacity values */
+.opacity-70 {
+  opacity: 0.7;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+/* Custom border opacity */
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.border-white\/30 {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.border-white\/40 {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Custom background opacity */
+.bg-black\/90 {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.bg-white\/50 {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.bg-white\/80 {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Custom text opacity */
+.text-white\/70 {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.text-white\/80 {
+  color: rgba(255, 255, 255, 0.8);
+} 

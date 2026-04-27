@@ -1,0 +1,544 @@
+# Creative Connect — Production Recovery Execution Plan
+
+> Derived from the Phase 1 Technical Audit. Each step is atomic, single-concern, and dependency-ordered.
+
+---
+
+## Phase A: Stabilization (Stop the Bleeding)
+
+> **Goal:** Eliminate active security vulnerabilities, remove dead code that causes confusion, and establish the minimum guardrails for safe development.
+
+---
+
+### S1 — Rotate All Compromised Secrets
+
+| Field | Detail |
+|---|---|
+| **Category** | Security |
+| **Exact Scope** | Rotate Supabase service role key, JWT secret, database password, and Supabase access token via the Supabase dashboard. Update `.env.local` with new values. **DO NOT** change any application code. |
+| **Files/Folders** | `PLACE/.env.local` |
+| **DB Objects** | None (Supabase dashboard operation) |
+| **Definition of Done** | Old credentials return `401`/`403` when tested against the Supabase API. New credentials are set in `.env.local` and the app boots without auth errors. |
+| **Risk if Skipped** | 🔴 Full database takeover. Service role key grants unrestricted access to all data, bypassing RLS. |
+
+---
+
+### S2 — Create `.gitignore` and Purge Sensitive Files from History
+
+| Field | Detail |
+|---|---|
+| **Category** | Security / Infra |
+| **Exact Scope** | Create a proper `.gitignore` covering `.env.local`, `node_modules/`, `.next/`, `.swc/`, `deno.lock`, `tsconfig.tsbuildinfo`. If the repo has git history, use `git filter-repo` or BFG to scrub `.env.local` from all past commits. **DO NOT** modify application code. |
+| **Files/Folders** | `PLACE/.gitignore` (new), git history |
+| **DB Objects** | None |
+| **Definition of Done** | `git status` no longer shows `.env.local`, `node_modules`, or `.next` as tracked. `git log -p --all -- .env.local` returns empty after history rewrite. |
+| **Risk if Skipped** | 🔴 Secrets remain in git history even after rotation. Any clone of the repo leaks credentials. |
+
+---
+
+### S3 — Remove Empty `pages/` Directory
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Delete `src/pages/` (empty directory). Confirm Next.js App Router operates without conflict. **DO NOT** touch `src/app/`. |
+| **Files/Folders** | `PLACE/src/pages/` (delete) |
+| **DB Objects** | None |
+| **Definition of Done** | Directory does not exist. `npm run dev` starts without routing warnings or errors. |
+| **Risk if Skipped** | 🟡 Next.js may attempt Pages Router resolution, causing unpredictable routing conflicts. |
+
+---
+
+### S4 — Remove Hardcoded Supabase Project Ref from `package.json`
+
+| Field | Detail |
+|---|---|
+| **Category** | Security / Infra |
+| **Exact Scope** | Replace the hardcoded project reference in the `deploy:function` script with an environment variable reference (`$SUPABASE_PROJECT_REF`). **DO NOT** modify any other scripts. |
+| **Files/Folders** | `PLACE/package.json` |
+| **DB Objects** | None |
+| **Definition of Done** | `grep -r` for the old project ref in `package.json` returns empty. Deploy script uses `$SUPABASE_PROJECT_REF` or equivalent. |
+| **Risk if Skipped** | 🟡 Project ref leaks in public repos. Deployment scripts break when project ID changes. |
+
+---
+
+### S5 — Strip All `console.log` / `console.error` from Production Code
+
+| Field | Detail |
+|---|---|
+| **Category** | Code Quality |
+| **Exact Scope** | Remove or replace all `console.log`, `console.error`, `console.warn` statements in `src/` with a no-op or a structured logger stub. **DO NOT** add a logging framework yet (that's Phase D). **DO NOT** touch test files. |
+| **Files/Folders** | All files under `PLACE/src/` (grep for `console.`) |
+| **DB Objects** | None |
+| **Definition of Done** | `grep -rn "console\.\(log\|error\|warn\)" src/` returns zero results (excluding test files). App runs without runtime errors. |
+| **Risk if Skipped** | 🟠 Sensitive data (user IDs, tokens, query results) leaks to browser DevTools in production. |
+
+---
+
+### S6 — Implement Auth-Guarding Middleware
+
+| Field | Detail |
+|---|---|
+| **Category** | Security |
+| **Exact Scope** | Rewrite `src/middleware.ts` to: (1) create a Supabase SSR client using `@supabase/ssr`, (2) verify the session on every request, (3) redirect unauthenticated users hitting protected routes (`/dashboard`, `/jobs/create`, `/messages`, `/notifications`, `/profile`, `/creator/*`, `/connector/*`) to `/login`, (4) allow public routes (`/`, `/login`, `/signup`, `/auth/callback`, `/jobs` browse-only). **DO NOT** change any page-level `useAuth()` checks yet. |
+| **Files/Folders** | `PLACE/src/middleware.ts` |
+| **DB Objects** | None |
+| **Definition of Done** | Unauthenticated request to `/dashboard` returns a `307` redirect to `/login`. Authenticated request proceeds normally. Public routes remain accessible without a session. |
+| **Risk if Skipped** | 🔴 Any user (or bot) can access all protected routes. Dashboard data is exposed to unauthenticated visitors. |
+
+---
+
+### S7 — Consolidate `dashboard_temp` into `dashboard`
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Move all components from `src/components/dashboard_temp/` into `src/components/dashboard/`. Update all imports across the codebase. Delete `src/components/dashboard_temp/`. **DO NOT** refactor component internals — this is a pure file-move operation. |
+| **Files/Folders** | `PLACE/src/components/dashboard_temp/*` → `PLACE/src/components/dashboard/`, all files importing from `dashboard_temp` |
+| **DB Objects** | None |
+| **Definition of Done** | `dashboard_temp/` directory does not exist. All imports resolve. `npm run build` succeeds with zero import errors. |
+| **Risk if Skipped** | 🟡 Developer confusion. Two competing dashboard directories with duplicate `CreatorDashboard.tsx` files lead to import ambiguity. |
+
+---
+
+## Phase B: Data Integrity (Make the Schema Trustworthy)
+
+> **Goal:** Align the database schema with application types, consolidate migrations into a linear history, and generate type-safe bindings.
+
+---
+
+### S8 — Align `job_status` DB Enum with Application Types
+
+| Field | Detail |
+|---|---|
+| **Category** | DB |
+| **Exact Scope** | Alter the `job_status` PostgreSQL enum to include all 8 values used by the application: `draft`, `open`, `active`, `paused`, `assigned`, `in_progress`, `completed`, `cancelled`. Write this as a single new migration. **DO NOT** remove existing values. **DO NOT** modify TypeScript types (they are already correct). |
+| **Files/Folders** | `PLACE/supabase/migrations/` (new migration file) |
+| **DB Objects** | `job_status` enum |
+| **Definition of Done** | `SELECT unnest(enum_range(NULL::job_status))` returns all 8 values. Existing rows with `open`, `in_progress`, `completed`, `cancelled` are unaffected. |
+| **Risk if Skipped** | 🔴 Runtime crash. Any write of `status = 'assigned'` or `status = 'active'` throws a Postgres constraint error. Core job workflow is broken. |
+
+---
+
+### S9 — Fix `applicationService.ts` Status Writes
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend |
+| **Exact Scope** | Audit `src/services/applicationService.ts` for any status value written to the DB that doesn't exist in the (now-expanded) `job_status` enum. Ensure the state machine transitions in `applicationService.ts` and `applicationStatusService.ts` reference only valid enum values. **DO NOT** change the state machine logic — only fix string literals. |
+| **Files/Folders** | `PLACE/src/services/applicationService.ts`, `PLACE/src/services/applicationStatusService.ts` |
+| **DB Objects** | `job_status` enum (read-only — already fixed in S8) |
+| **Definition of Done** | Every status string literal in both files is a valid member of the `job_status` enum. TypeScript compilation passes with no type errors related to status values. |
+| **Risk if Skipped** | 🔴 Even with the enum fix, mismatched string literals cause silent failures or constraint violations. |
+
+---
+
+### S10 — Fix `jobStatusService.ts` Enum References
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend |
+| **Exact Scope** | Same as S9 but for `src/services/jobStatusService.ts`. Ensure all status transitions and comparisons use valid enum values. **DO NOT** alter transition logic. |
+| **Files/Folders** | `PLACE/src/services/jobStatusService.ts` |
+| **DB Objects** | `job_status` enum (read-only) |
+| **Definition of Done** | All status string literals match the DB enum. No `any` casts on status fields. TypeScript compiles clean. |
+| **Risk if Skipped** | 🔴 Job status transitions fail silently or throw DB errors. |
+
+---
+
+### S11 — Fix Runtime Bug in Jobs Page (`skills` → `jobSkills` + Missing Import)
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | In `src/app/jobs/page.tsx`: (1) Replace `skills.map(...)` on line ~194 with `jobSkills.map(...)`, (2) Add the missing `useMemo` import from React. **DO NOT** refactor the page beyond these two fixes. |
+| **Files/Folders** | `PLACE/src/app/jobs/page.tsx` |
+| **DB Objects** | None |
+| **Definition of Done** | Jobs browse page renders without runtime crashes. Skills filter displays correctly. No console errors related to `skills` or `useMemo`. |
+| **Risk if Skipped** | 🔴 Jobs page crashes on load for all users. Core marketplace browsing is broken. |
+
+---
+
+### S12 — Consolidate Migration History
+
+| Field | Detail |
+|---|---|
+| **Category** | DB / Infra |
+| **Exact Scope** | Audit all 21 migration files. Create a single `consolidated_baseline.sql` that represents the current desired schema state. Archive old migrations into a `_legacy/` subfolder. Add the consolidated file as the new `00001` migration. **DO NOT** change any schema — this is a format-only operation. **DO NOT** run this against production until verified on a branch. |
+| **Files/Folders** | `PLACE/supabase/migrations/` (all 21 files), `PLACE/consolidated_migration.sql` (reference) |
+| **DB Objects** | All tables, enums, functions, triggers, policies (read-only verification) |
+| **Definition of Done** | Running the consolidated migration on a fresh Supabase branch produces a schema identical to the current production schema (verified via `pg_dump --schema-only` diff). Old migrations are in `_legacy/` and not executed by Supabase CLI. |
+| **Risk if Skipped** | 🟠 Rollbacks are impossible. New developers cannot stand up a local DB. Migration drift between environments is undetectable. |
+
+---
+
+### S13 — Generate Supabase TypeScript Types
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend |
+| **Exact Scope** | Run `supabase gen types typescript` to generate type definitions from the live schema. Replace `src/types/supabase.ts` with the generated output. **DO NOT** manually edit the generated types. |
+| **Files/Folders** | `PLACE/src/types/supabase.ts` (overwrite) |
+| **DB Objects** | All tables, enums (read-only) |
+| **Definition of Done** | `src/types/supabase.ts` contains auto-generated types matching the current DB schema. Import in `applicationService.ts` and `jobService.ts` resolves without errors. |
+| **Risk if Skipped** | 🟠 TypeScript types drift from reality. Developers write code against a schema that doesn't exist. |
+
+---
+
+### S14 — Eliminate `any` Types in Service Layer
+
+| Field | Detail |
+|---|---|
+| **Category** | Code Quality |
+| **Exact Scope** | Replace all `any` type annotations in `src/services/*.ts` and `src/hooks/*.ts` with proper types from the generated `supabase.ts` (S13). Focus on: `supabase: any` parameters, `filters: any`, untyped `.rpc()` returns. **DO NOT** change runtime behavior. |
+| **Files/Folders** | `PLACE/src/services/*.ts`, `PLACE/src/hooks/*.ts` |
+| **DB Objects** | None |
+| **Definition of Done** | `grep -rn ": any" src/services/ src/hooks/` returns zero results. `npm run build` passes with `strict: true` in tsconfig. |
+| **Risk if Skipped** | 🟠 Type safety is an illusion. Runtime type errors will surface as cryptic bugs in production. |
+
+---
+
+## Phase C: Core Features (Make the Product Work)
+
+> **Goal:** Unify the API surface, wire up stub services, and deliver the partially-implemented features to completion.
+
+---
+
+### S15 — Unify API Surface: Deprecate Redundant Next.js API Routes
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend |
+| **Exact Scope** | Audit `src/app/api/` routes vs. Supabase Edge Functions for overlap. For each duplicate (e.g., `api/assign-job` vs. `assign-job` edge function), determine the canonical source (prefer Edge Functions for DB operations). Redirect or remove the redundant route. **DO NOT** create new endpoints. |
+| **Files/Folders** | `PLACE/src/app/api/` (all subdirectories), `PLACE/supabase/functions/` |
+| **DB Objects** | None |
+| **Definition of Done** | Each operation has exactly one API endpoint. No two routes perform the same DB mutation. A mapping document (`API_SURFACE.md`) lists every endpoint, its method, and its purpose. |
+| **Risk if Skipped** | 🟠 Race conditions between dual writes. Inconsistent validation. Developers don't know which endpoint to call. |
+
+---
+
+### S16 — Implement `jobService.ts` (Replace Stubs)
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend |
+| **Exact Scope** | Replace placeholder returns in `src/services/jobService.ts` with real Supabase queries for `getJobs()` and `createJob()`. Use the Supabase SSR server client (`utils/supabase/server`). Add proper error handling and type safety using generated types (S13). **DO NOT** add new methods beyond `getJobs` and `createJob`. |
+| **Files/Folders** | `PLACE/src/services/jobService.ts`, `PLACE/src/utils/supabase/server.ts` |
+| **DB Objects** | `jobs` table, `job_skills` table (read/write) |
+| **Definition of Done** | `getJobs()` returns real job data with skills joined. `createJob()` inserts a row and returns the created job. Both functions handle errors gracefully and return typed responses. |
+| **Risk if Skipped** | 🔴 Job creation and browsing use placeholder data. The marketplace has no real inventory. |
+
+---
+
+### S17 — Wire `update-user-profile` Edge Function to Frontend
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend / Backend |
+| **Exact Scope** | In `src/components/Profile/` (or equivalent profile page), connect the profile form submission to the `update-user-profile` edge function. Ensure the form sends the correct payload shape. Handle success/error states in the UI. **DO NOT** redesign the profile UI. |
+| **Files/Folders** | `PLACE/src/components/Profile/`, `PLACE/supabase/functions/update-user-profile/` |
+| **DB Objects** | `users` table (write) |
+| **Definition of Done** | User can update their display name, bio, and skills through the UI. Changes persist in the DB. Success toast appears on save. Validation errors surface in the form. |
+| **Risk if Skipped** | 🟠 Users cannot update their profiles. Creator profiles remain incomplete, reducing marketplace trust. |
+
+---
+
+### S18 — Implement Real-Time Messaging (Supabase Realtime)
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend / Backend |
+| **Exact Scope** | In `src/components/Messaging/ChatWindow.tsx` and `ConversationList.tsx`: (1) Subscribe to `messages` table changes via Supabase Realtime, (2) implement message sending via direct insert or edge function, (3) display messages in real-time without page refresh. **DO NOT** build read receipts, typing indicators, or file sharing. |
+| **Files/Folders** | `PLACE/src/components/Messaging/ChatWindow.tsx`, `PLACE/src/components/Messaging/ConversationList.tsx` |
+| **DB Objects** | `messages` table (read/write/subscribe) |
+| **Definition of Done** | Two authenticated users can exchange text messages in real-time. Messages persist across page reloads. ConversationList shows the latest message preview. |
+| **Risk if Skipped** | 🟠 No communication channel between creators and connectors. Users must exchange contact info outside the platform. |
+
+---
+
+### S19 — Build Notifications UI with Real-Time Push
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Wire `src/components/Notifications.tsx` and `NotificationsPanel.tsx` to: (1) fetch existing notifications from the `notifications` table, (2) subscribe to new notifications via Supabase Realtime, (3) display a badge count on the nav icon, (4) mark notifications as read on click. **DO NOT** implement email or push notifications. |
+| **Files/Folders** | `PLACE/src/components/Notifications.tsx`, `PLACE/src/components/NotificationsPanel.tsx`, `PLACE/src/components/Navbar.tsx` or `PLACE/src/components/dashboard/Sidebar.tsx` |
+| **DB Objects** | `notifications` table (read/write/subscribe) |
+| **Definition of Done** | New notifications appear without page refresh. Badge count reflects unread count. Clicking a notification marks it as read and navigates to the relevant resource. |
+| **Risk if Skipped** | 🟠 Users have no awareness of application status changes, job assignments, or messages. |
+
+---
+
+### S20 — Build Review System UI
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Create a review submission form and review display component. Connect to the `manage-reviews` edge function. Display reviews on the job detail page and user profile. **DO NOT** build review moderation or dispute flows. |
+| **Files/Folders** | `PLACE/src/components/` (new `Reviews/` directory), `PLACE/src/app/jobs/[id]/page.tsx`, `PLACE/supabase/functions/manage-reviews/` |
+| **DB Objects** | `reviews` table (read/write), `users.rating` (update via trigger or function) |
+| **Definition of Done** | After job completion, the creator can submit a star rating + text review. Reviews display on the job detail page. User's average rating updates. |
+| **Risk if Skipped** | 🟠 No trust mechanism. Creators cannot evaluate connector quality. Marketplace has no reputation system. |
+
+---
+
+### S21 — Implement File Upload (Supabase Storage)
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend / Frontend |
+| **Exact Scope** | (1) Create a Supabase Storage bucket for job attachments, (2) add upload flow to the job creation form, (3) store file references in `job_attachments` table, (4) display download links on the job detail page. **DO NOT** implement image preview, video processing, or portfolio uploads. |
+| **Files/Folders** | `PLACE/src/app/jobs/create/`, `PLACE/src/app/jobs/[id]/page.tsx`, `PLACE/supabase/` (storage bucket config) |
+| **DB Objects** | `job_attachments` table (write), Supabase Storage bucket (new) |
+| **Definition of Done** | Creator can upload files (PDF, PNG, MP4 up to 50MB) during job creation. Files are stored in Supabase Storage. Job detail page shows download links for all attachments. |
+| **Risk if Skipped** | 🟠 Creators cannot share briefs, references, or assets with connectors. Job descriptions are text-only. |
+
+---
+
+### S22 — Wire Creator Sub-Routes (`my-jobs`, `my-earnings`, `my-profile`, `settings`)
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Populate the shell pages under `src/app/creator/` with functional content: (1) `my-jobs/` — list creator's posted jobs with status filters, (2) `my-profile/` — link to the profile edit form (S17), (3) `settings/` — basic account settings (email, password change stub). Skip `my-earnings/` (requires payments — Phase C/D). **DO NOT** build new backend endpoints — use existing services. |
+| **Files/Folders** | `PLACE/src/app/creator/my-jobs/`, `PLACE/src/app/creator/my-profile/`, `PLACE/src/app/creator/settings/` |
+| **DB Objects** | `jobs` table (read), `users` table (read) |
+| **Definition of Done** | Each sub-route renders real data. Navigation from the sidebar reaches each page. No "coming soon" placeholders remain. |
+| **Risk if Skipped** | 🟡 Creator dashboard feels incomplete. Users can't manage their own jobs from a dedicated view. |
+
+---
+
+### S23 — Wire Connector Sub-Routes (`applications`, `dashboard`, `profile`)
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Same pattern as S22 but for `src/app/connector/`. (1) `applications/` — list connector's submitted applications with status, (2) `dashboard/` — summary stats (jobs applied, active assignments), (3) `profile/` — link to profile edit. **DO NOT** build new backend endpoints. |
+| **Files/Folders** | `PLACE/src/app/connector/applications/`, `PLACE/src/app/connector/dashboard/`, `PLACE/src/app/connector/profile/` |
+| **DB Objects** | `jobs` table (read), `users` table (read) |
+| **Definition of Done** | Each sub-route renders real data. Sidebar navigation resolves correctly. |
+| **Risk if Skipped** | 🟡 Connector dashboard feels hollow. Users can't track their application history. |
+
+---
+
+### S24 — Implement Password Reset Flow
+
+| Field | Detail |
+|---|---|
+| **Category** | Security / Frontend |
+| **Exact Scope** | (1) Create a `/forgot-password` page with email input, (2) call `supabase.auth.resetPasswordForEmail()`, (3) create a `/reset-password` page that handles the callback and calls `supabase.auth.updateUser()`. **DO NOT** implement MFA or password policy. |
+| **Files/Folders** | `PLACE/src/app/forgot-password/` (new), `PLACE/src/app/reset-password/` (new), `PLACE/src/app/auth/callback/` (update to handle `type=recovery`) |
+| **DB Objects** | None (Supabase Auth handles this) |
+| **Definition of Done** | User enters email → receives reset link → clicks link → lands on reset page → enters new password → can log in with new password. |
+| **Risk if Skipped** | 🟠 Users who forget their password are permanently locked out. Support burden increases. |
+
+---
+
+## Phase D: Hardening (Make It Production-Worthy)
+
+> **Goal:** Add security headers, rate limiting, input validation, logging, and testing to production-grade standards.
+
+---
+
+### S25 — Add Security Headers (CSP, `X-Frame-Options`, etc.)
+
+| Field | Detail |
+|---|---|
+| **Category** | Security |
+| **Exact Scope** | Add a `next.config.js` `headers()` function that sets: `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`. **DO NOT** modify application code. |
+| **Files/Folders** | `PLACE/next.config.js` (or `next.config.mjs`) |
+| **DB Objects** | None |
+| **Definition of Done** | `curl -I https://<app-url>` returns all five headers. CSP policy blocks inline scripts (except Next.js nonces). No existing functionality breaks. |
+| **Risk if Skipped** | 🟠 XSS, clickjacking, and MIME-sniffing attacks remain viable. |
+
+---
+
+### S26 — Add Rate Limiting to API Routes
+
+| Field | Detail |
+|---|---|
+| **Category** | Security |
+| **Exact Scope** | Implement rate limiting on all `src/app/api/` routes using an in-memory store (e.g., `Map` with sliding window) or `@upstash/ratelimit` if Redis is available. Apply: 10 req/min for write endpoints, 60 req/min for read endpoints. **DO NOT** rate-limit Edge Functions (Supabase handles that). |
+| **Files/Folders** | `PLACE/src/app/api/` (all route handlers), `PLACE/src/lib/rate-limit.ts` (new) |
+| **DB Objects** | None |
+| **Definition of Done** | 11th request within 60 seconds to a write endpoint returns `429 Too Many Requests`. Read endpoints allow 60/min. Rate limit resets after the window expires. |
+| **Risk if Skipped** | 🟠 Brute-force attacks on auth endpoints. DDoS via expensive DB queries. API abuse. |
+
+---
+
+### S27 — Enforce Input Validation on All Write Endpoints
+
+| Field | Detail |
+|---|---|
+| **Category** | Security / Backend |
+| **Exact Scope** | Audit every API route and Edge Function that accepts user input. Ensure Zod schemas are applied to request bodies before any DB operation. Create shared Zod schemas in `src/lib/validations/`. **DO NOT** change which fields are accepted — only add validation gates. |
+| **Files/Folders** | `PLACE/src/app/api/` (all write routes), `PLACE/supabase/functions/` (all mutation functions), `PLACE/src/lib/validations/` (new) |
+| **DB Objects** | None |
+| **Definition of Done** | Sending an invalid payload (wrong type, missing required field, XSS payload in string) to any write endpoint returns a `400` with a structured error message. No invalid data reaches the DB. |
+| **Risk if Skipped** | 🟠 SQL injection via unvalidated inputs. Stored XSS in user-generated content. Data corruption from malformed payloads. |
+
+---
+
+### S28 — Add Structured Logging
+
+| Field | Detail |
+|---|---|
+| **Category** | Infra |
+| **Exact Scope** | Install `pino` (or equivalent). Create a `src/lib/logger.ts` module. Replace the console statement stubs from S5 with structured logger calls (`logger.info`, `logger.error`, `logger.warn`). Add request IDs to API route logs. **DO NOT** add external log shipping (that's Phase E). |
+| **Files/Folders** | `PLACE/src/lib/logger.ts` (new), all files where console statements were removed in S5 |
+| **DB Objects** | None |
+| **Definition of Done** | All API routes log request method, path, status code, and duration as structured JSON. Error logs include stack traces. No `console.*` statements remain in `src/`. |
+| **Risk if Skipped** | 🟡 Zero observability. Debugging production issues requires reproducing them locally. |
+
+---
+
+### S29 — Add Unit Tests for Service Layer
+
+| Field | Detail |
+|---|---|
+| **Category** | Testing |
+| **Exact Scope** | Write Jest tests for `applicationService.ts`, `jobStatusService.ts`, `jobService.ts`, and `notificationService.ts`. Test state machine transitions, error handling, and edge cases. Mock Supabase client. **DO NOT** write integration or E2E tests yet. |
+| **Files/Folders** | `PLACE/src/services/__tests__/` (new test files), `PLACE/jest.config.js` |
+| **DB Objects** | None (mocked) |
+| **Definition of Done** | At least 80% line coverage on the four service files. All state machine transitions have positive and negative test cases. `npm test` passes with zero failures. |
+| **Risk if Skipped** | 🟡 Refactoring any service is a gamble. Regressions are undetectable until users report them. |
+
+---
+
+### S30 — Add Integration Tests for Critical Flows
+
+| Field | Detail |
+|---|---|
+| **Category** | Testing |
+| **Exact Scope** | Write integration tests for: (1) signup → role assignment → dashboard redirect, (2) job creation → browse → application → assignment, (3) middleware auth guard. Use a Supabase test branch or mock. **DO NOT** test messaging or reviews (they're newer and less stable). |
+| **Files/Folders** | `PLACE/src/__tests__/integration/` (new), `PLACE/jest.config.js` |
+| **DB Objects** | `users`, `jobs`, `job_skills` (via test branch) |
+| **Definition of Done** | 3 integration test suites pass. Each suite covers one critical flow end-to-end. Tests can run in CI without a live Supabase instance (mocked or test branch). |
+| **Risk if Skipped** | 🟡 Feature interactions are untested. A change in auth can silently break job creation. |
+
+---
+
+### S31 — Normalize Currency Handling
+
+| Field | Detail |
+|---|---|
+| **Category** | Backend / Frontend |
+| **Exact Scope** | (1) Add a `currency` column to the `jobs` table (default `'INR'`), (2) update `job-management.ts` types, (3) update job creation form to include currency selector, (4) update all budget display components to use a currency formatter. **DO NOT** implement multi-currency conversion. |
+| **Files/Folders** | `PLACE/supabase/migrations/` (new migration), `PLACE/src/types/job-management.ts`, `PLACE/src/app/jobs/create/`, `PLACE/src/components/JobCard.tsx`, `PLACE/src/app/jobs/[id]/page.tsx` |
+| **DB Objects** | `jobs` table (alter — add column) |
+| **Definition of Done** | All job budget displays show the correct currency symbol. New jobs store currency. Existing jobs default to `INR`. No `$` / `₹` inconsistencies. |
+| **Risk if Skipped** | 🟡 User confusion over pricing. Incorrect budget expectations between parties. |
+
+---
+
+## Phase E: Scale Readiness (Make It Sustainable)
+
+> **Goal:** Add caching, pagination, CI/CD, and monitoring so the platform can grow beyond its first 100 users.
+
+---
+
+### S32 — Add Pagination to Jobs Browse Page
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend / Backend |
+| **Exact Scope** | Implement cursor-based or offset pagination on `src/app/jobs/page.tsx`. Modify `jobService.getJobs()` to accept `page` and `pageSize` parameters. Add pagination UI (page numbers or "Load More"). **DO NOT** implement infinite scroll. |
+| **Files/Folders** | `PLACE/src/app/jobs/page.tsx`, `PLACE/src/services/jobService.ts` |
+| **DB Objects** | `jobs` table (read - add `.range()`) |
+| **Definition of Done** | Jobs page loads a maximum of 20 jobs per page. Pagination controls navigate between pages. Total count is displayed. Performance improves on datasets > 100 jobs. |
+| **Risk if Skipped** | 🟠 Page load time degrades linearly with job count. At 1000 jobs, the page becomes unusable. |
+
+---
+
+### S33 — Add Client-Side Caching with React Query (TanStack Query)
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Install `@tanstack/react-query`. Wrap the app in `QueryClientProvider`. Convert the top 3 data-fetching patterns (jobs list, dashboard stats, user profile) to `useQuery` hooks with stale-while-revalidate. **DO NOT** refactor all data fetching — start with the highest-traffic pages. |
+| **Files/Folders** | `PLACE/src/app/layout.tsx` (provider), `PLACE/src/app/jobs/page.tsx`, `PLACE/src/app/dashboard/page.tsx`, `PLACE/src/hooks/` (new query hooks) |
+| **DB Objects** | None |
+| **Definition of Done** | Jobs page does not re-fetch on back-navigation. Dashboard stats are cached for 30 seconds. Devtools show cache hits. Time-to-interactive improves measurably. |
+| **Risk if Skipped** | 🟠 Every page load hits the DB. User experience is sluggish. N+1 query waterfalls compound. |
+
+---
+
+### S34 — Set Up CI/CD Pipeline (GitHub Actions)
+
+| Field | Detail |
+|---|---|
+| **Category** | Infra |
+| **Exact Scope** | Create `.github/workflows/ci.yml` with: (1) lint (`eslint`), (2) type check (`tsc --noEmit`), (3) unit tests (`npm test`), (4) build (`npm run build`). Add a deploy workflow for Vercel (or equivalent) on `main` branch push. **DO NOT** set up staging environments or Supabase migration automation yet. |
+| **Files/Folders** | `PLACE/.github/workflows/ci.yml` (new), `PLACE/.github/workflows/deploy.yml` (new) |
+| **DB Objects** | None |
+| **Definition of Done** | Every PR triggers lint + type check + tests + build. Failing CI blocks merge. Deploy triggers on `main` push. Pipeline runs in under 5 minutes. |
+| **Risk if Skipped** | 🟡 Broken code merges to main undetected. Deployments are manual and error-prone. |
+
+---
+
+### S35 — Decompose `useAuth` Hook
+
+| Field | Detail |
+|---|---|
+| **Category** | Frontend |
+| **Exact Scope** | Break `src/hooks/useAuth.ts` (337 lines) into focused hooks: `useSession.ts` (session management), `useSignIn.ts`, `useSignUp.ts`, `useSignOut.ts`, `useRoleAssignment.ts`. Export a barrel `useAuth.ts` that re-exports for backward compatibility. **DO NOT** change any auth behavior. |
+| **Files/Folders** | `PLACE/src/hooks/useAuth.ts` (refactor → split), `PLACE/src/hooks/auth/` (new directory) |
+| **DB Objects** | None |
+| **Definition of Done** | `useAuth.ts` is under 50 lines (barrel export). Each sub-hook is under 80 lines. All existing imports of `useAuth` continue to work. No auth behavior changes. Tests pass. |
+| **Risk if Skipped** | 🟡 Auth logic is a monolith. Any change risks breaking sign-in, sign-up, or session management. |
+
+---
+
+## Execution Summary
+
+| Phase | Steps | Theme | Estimated Sessions |
+|---|---|---|---|
+| **A — Stabilization** | S1 → S7 | Security + dead code removal | 4–5 |
+| **B — Data Integrity** | S8 → S14 | Schema ↔ code alignment | 4–5 |
+| **C — Core Features** | S15 → S24 | Product functionality | 8–10 |
+| **D — Hardening** | S25 → S31 | Security + quality + testing | 5–6 |
+| **E — Scale Readiness** | S32 → S35 | Performance + CI/CD + refactoring | 3–4 |
+| **Total** | **35 steps** | | **24–30 sessions** |
+
+---
+
+## Dependency Graph (Critical Path)
+
+```mermaid
+graph TD
+    S1 --> S2
+    S2 --> S6
+    S3 --> S7
+    S6 --> S15
+
+    S8 --> S9
+    S8 --> S10
+    S9 --> S13
+    S10 --> S13
+    S11 --> S16
+    S13 --> S14
+    S13 --> S16
+
+    S16 --> S22
+    S16 --> S23
+    S16 --> S32
+    S17 --> S22
+    S17 --> S23
+    S14 --> S29
+
+    S5 --> S28
+    S29 --> S30
+    S30 --> S34
+
+    S32 --> S33
+    S14 --> S35
+
+    style S1 fill:#ff4444,color:#fff
+    style S6 fill:#ff4444,color:#fff
+    style S8 fill:#ff4444,color:#fff
+    style S11 fill:#ff4444,color:#fff
+    style S16 fill:#ff4444,color:#fff
+```
+
+> [!CAUTION]
+> **Red nodes are blockers.** S1 (secrets), S6 (middleware), S8 (enum), S11 (jobs page crash), and S16 (job service stubs) are on the critical path. Skipping any of them blocks downstream work.

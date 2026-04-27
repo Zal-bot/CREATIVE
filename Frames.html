@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative/Connect MVP - Visual Wireframes (Corrected Roles + Apps 1)</title>
+    <style>
+        /* --- Using the SAME Wireframe Specific CSS from previous responses --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #333; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        hr { margin: 2em 0; border: 0; border-top: 2px dashed #ccc; }
+        section { background-color: #ffffff; border: 1px solid #dee2e6; padding: 1.5em; margin-bottom: 1.5em; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-radius: 4px; }
+        h1, h2, h3, h4 { margin: 1em 0 0.5em 0; padding: 0; color: #111; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2em; }
+        h1 { font-size: 1.8em; border-bottom-width: 2px; } h2 { font-size: 1.5em; } h3 { font-size: 1.2em; border-bottom: none; }
+        p, ul, ol, table, form, div { margin: 0.5em 0; }
+        a { color: #007bff; text-decoration: none; } a:hover { text-decoration: underline; }
+        header, footer { background-color: #e9ecef; border: 1px solid #ced4da; padding: 1em 1.5em; margin-bottom: 1.5em; border-radius: 4px; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.5em; align-items: center; } nav ul li { margin: 0; } footer ul { justify-content: center; }
+        label { display: block; margin-top: 0.8em; margin-bottom: 0.2em; font-weight: bold; font-size: 0.9em; color: #555; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="date"], select, textarea { display: block; width: calc(100% - 1.2em); padding: 0.6em; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; background-color: #fff; margin-bottom: 0.5em; }
+        textarea { resize: vertical; } input[type="checkbox"], input[type="radio"] { margin-right: 0.5em; }
+        button, input[type="submit"] { background-color: #f0f0f0; border: 1px solid #adb5bd; color: #333; padding: 0.6em 1.2em; border-radius: 4px; cursor: pointer; font-size: 1em; margin-top: 0.5em; margin-right: 0.5em; }
+        button[type="submit"] { background-color: #007bff; color: white; border-color: #007bff; font-weight: bold; }
+        button:hover, input[type="submit"]:hover { background-color: #0056b3; border-color: #0056b3; color: white;}
+        .button-secondary { background-color: #6c757d; color: white; border-color: #6c757d;}
+        .button-secondary:hover { background-color: #5a6268; border-color: #5a6268;}
+        .button-positive { background-color: #198754; color: white; border-color: #198754;}
+        .button-positive:hover { background-color: #157347; border-color: #146c43;}
+        .button-danger { background-color: #dc3545; color: white; border-color: #dc3545;}
+        .button-danger:hover { background-color: #bb2d3b; border-color: #b02a37;}
+        .button-link { background: none; border: none; color: #007bff; padding: 0; font-size: inherit; cursor: pointer; text-decoration: underline;}
+        details summary { cursor: pointer; display: inline-block; padding: 0.3em 0.6em; border: 1px dashed #ccc; border-radius: 4px;}
+        details ul { background-color: white; border: 1px solid #ccc; padding: 0.5em; position: absolute; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 5px; min-width: 150px; list-style: none;} details ul li { margin-bottom: 0.3em; }
+        .placeholder-block { border: 2px dashed #adb5bd; padding: 1.5em; margin: 1em 0; background-color: #f8f9fa; text-align: center; color: #6c757d; border-radius: 4px; font-style: italic; }
+        .hero-section { text-align: center; padding: 3em 1.5em; background-color: #e0e8ff; border-radius: 4px; margin-bottom: 2em;}
+        .hero-section h1 { border: none; font-size: 2.5em; margin-bottom: 0.3em; color: #1a2b4d;}
+        .hero-section p { font-size: 1.1em; color: #334d6e; margin-bottom: 1.5em; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5em; text-align: center; }
+        .feature-item { background: #fff; padding: 1.5em; border: 1px solid #eee; border-radius: 4px;}
+        .feature-item h4 { margin-top: 0; font-size: 1.1em; border-bottom: none; }
+        .feature-item p { font-size: 0.9em; color: #555;}
+        .cta-section { background-color: #f0f0f0; padding: 2em; text-align: center; border-radius: 4px; margin-top: 2em;}
+        .cta-section h3 { margin-top: 0; }
+        .small-text { font-size: 0.85em; color: #6c757d; }
+        .centered-form { max-width: 450px; margin: 2em auto; }
+        .error-text { color: #dc3545; font-size: 0.85em; font-weight: bold; margin-top: 0.2em;}
+        .job-card { border: 1px solid #ced4da; background-color: #fff; padding: 1em; margin-bottom: 1em; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        .job-card h3 { margin-top: 0; border-bottom: none; font-size: 1.1em;} .job-card p { margin: 0.2em 0; font-size: 0.9em; }
+        .status-label { font-weight: bold; display: inline-block; padding: 0.2em 0.6em; border-radius: 4px; font-size: 0.8em; margin-left: 0.5em;}
+        .status-open { background-color: #cff4fc; color: #055160;} .status-assigned { background-color: #cfe2ff; color: #0a58ca;}
+        .status-inprogress { background-color: #fff3cd; color: #664d03;} .status-awaitingpayment { background-color: #e2d9f3; color: #4a1a8a;}
+        .status-paid { background-color: #d1e7dd; color: #0f5132;} .status-cancelled { background-color: #f8d7da; color: #842029;}
+        .note-text { font-style: italic; color: #6c757d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h1>Creative/Connect MVP - HTML Wireframes (Corrected Roles + Apps - Part 1)</h1>
+    <p class="note-text">Low-fidelity wireframes showing structure, content areas, and navigation. Styling is purely illustrative. **Creator = Client/Job Poster**, **Connector = Service Provider/Editor**.</p>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Header (Unauthenticated) === -->
+    <!-- ====================================================== -->
+    <header>
+        <nav style="display: flex; justify-content: space-between; align-items: center;">
+            <div><a href="#landing" style="font-weight: bold; font-size: 1.3em;">Creative/Connect</a></div>
+            <ul>
+                <li><a href="#landing-features">How it Works</a></li>
+                <li><a href="#jobs">Browse Jobs</a></li>
+                <li><a href="#login">Login</a></li>
+                <li><a href="#signup"><button type="button" class="button-secondary">Sign Up</button></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Unauthenticated Landing Page (/) === -->
+    <!-- ====================================================== -->
+    <section id="landing">
+        <div class="hero-section">
+            <h1>Find Skilled Video Editors & Connect with Clients</h1> <!-- Updated Headline -->
+            <p>The marketplace for Creators needing video editing services and Connectors providing the professional expertise.</p>
+            <div>
+                <a href="#signup"><button type="submit" style="padding: 0.8em 2em; font-size: 1.1em;">Post a Job (I need an Editor)</button></a>
+                <a href="#signup"><button type="button" class="button-secondary" style="padding: 0.8em 2em; font-size: 1.1em;">Find Work (I'm an Editor)</button></a>
+            </div>
+        </div>
+
+        <h2 id="landing-features" style="text-align: center;">Platform Benefits</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="placeholder-block" style="height: 80px; width: 80px; margin: 0 auto 1em auto; border-radius: 50%; line-height: 80px;">🎯</div>
+                <h4>For Creators (Clients)</h4>
+                <p>Easily post your video editing jobs and connect with qualified Connectors based on skills and portfolio links.</p> <!-- Corrected Role -->
+            </div>
+            <div class="feature-item">
+                 <div class="placeholder-block" style="height: 80px; width: 80px; margin: 0 auto 1em auto; border-radius: 50%; line-height: 80px;">🎬</div>
+                <h4>For Connectors (Editors)</h4>
+                <p>Discover relevant editing projects, showcase your expertise via your profile & portfolio link, and apply directly.</p> <!-- Corrected Role -->
+            </div>
+            <div class="feature-item">
+                 <div class="placeholder-block" style="height: 80px; width: 80px; margin: 0 auto 1em auto; border-radius: 50%; line-height: 80px;">💳</div>
+                <h4>Secure Payments</h4>
+                <p>Creators pay securely through Razorpay upon project completion indication by the Connector.</p> <!-- Corrected Role -->
+            </div>
+             <div class="feature-item">
+                 <div class="placeholder-block" style="height: 80px; width: 80px; margin: 0 auto 1em auto; border-radius: 50%; line-height: 80px;">💬</div>
+                <h4>Direct Communication</h4>
+                <p>Use integrated messaging to discuss project details between Creators and Connectors.</p> <!-- Corrected Role -->
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to Get Started?</h3>
+             <a href="#signup"><button type="submit" style="padding: 0.7em 1.8em; font-size: 1em;">Post Your Project Need</button></a>
+             <a href="#signup"><button type="button" class="button-secondary" style="padding: 0.7em 1.8em; font-size: 1em;">Offer Your Editing Services</button></a>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Login Page === -->
+    <!-- ====================================================== -->
+    <section id="login" class="centered-form">
+        <h2>Login</h2>
+        <form action="#dashboard" method="post">
+            <div>
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password" required>
+            </div>
+            <div style="margin-top: 0.5em; text-align: right;">
+                 <a href="#request-password-reset" class="small-text">[Forgot Password? Placeholder - Deferred MVP?]</a>
+            </div>
+            <div>
+                <button type="submit" style="width: 100%; margin-top: 1em;">Login</button>
+            </div>
+            <p class="small-text" style="text-align: center; margin-top: 1.5em;">Don't have an account? <a href="#signup">Sign Up</a></p>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Signup Page (Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="signup" class="centered-form">
+        <h2>Create Your Account</h2>
+        <form action="#dashboard" method="post">
+            <div>
+                <label for="signup-name-cr">Full Name</label>
+                <input type="text" id="signup-name-cr" name="name" required>
+            </div>
+            <div>
+                <label for="signup-email-cr">Email Address</label>
+                <input type="email" id="signup-email-cr" name="email" required>
+            </div>
+            <div>
+                <label for="signup-password-cr">Create Password</label>
+                <input type="password" id="signup-password-cr" name="password" required>
+                 <p class="small-text">Minimum 8 characters.</p>
+            </div>
+            <div>
+                <label for="signup-password-confirm-cr">Confirm Password</label>
+                <input type="password" id="signup-password-confirm-cr" name="passwordConfirm" required>
+            </div>
+            <div>
+                <label for="signup-role-cr">Select Your Primary Role *</label>
+                <select id="signup-role-cr" name="role" required>
+                    <option value="" disabled selected>-- Please Choose --</option>
+                    <optgroup label="I Need Editing Services (Creator/Client)">
+                        <option value="Creator-Independent">I'm an Individual needing edits</option>
+                        <option value="Creator-SmallBusiness">I represent a Small Business</option>
+                        <option value="Creator-Agency">I represent an Agency Client</option>
+                        <option value="Creator-Enterprise">I represent an Enterprise Client</option>
+                    </optgroup>
+                    <optgroup label="I Provide Editing Services (Connector/Editor)">
+                        <option value="Connector-Amateur">I'm an Amateur/Beginner Editor</option>
+                        <option value="Connector-SemiProfessional">I'm a Semi-Professional Editor</option>
+                        <option value="Connector-Professional">I'm a Professional Editor</option>
+                        <option value="Connector-Master">I'm a Master Editor / Agency Provider</option>
+                    </optgroup>
+                </select>
+                 <div class="error-text" role="alert">[Placeholder for role selection error]</div>
+            </div>
+            <div style="margin-top: 1em;">
+                 <label style="font-weight: normal;"><input type="checkbox" required name="terms"> I agree to the <a href="#terms" target="_blank">Terms</a> & <a href="#privacy" target="_blank">Privacy Policy</a>.</label>
+            </div>
+            <div>
+                <button type="submit" style="width: 100%; margin-top: 1em;">Create Account</button>
+            </div>
+            <p class="small-text" style="text-align: center; margin-top: 1.5em;">Already have an account? <a href="#login">Log In</a></p>
+        </form>
+         <!-- [Placeholder for Email Verification Notice if implemented] -->
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Authenticated Header (Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <header>
+        <nav style="display: flex; justify-content: space-between; align-items: center;">
+            <div><a href="#dashboard" style="font-weight: bold; font-size: 1.3em;">Creative/Connect</a></div>
+            <ul>
+                <!-- Role Specific Nav -->
+                <!-- [IF ROLE = Connector] --><li><a href="#jobs">Find Jobs</a></li><!-- [END IF] -->
+                <!-- [IF ROLE = Creator] --><li><a href="#job-post">Post Job</a></li><!-- [END IF] -->
+
+                <li><a href="#messages">Messages (<span class="placeholder-block" style="display: inline-block; padding: 0 0.3em; font-size: 0.8em; border-radius: 50%;">[#]</span>)</a></li>
+                <li>
+                    <details><summary>🔔 (<span class="placeholder-block" style="display: inline-block; padding: 0 0.3em; font-size: 0.8em; border-radius: 50%;">[#]</span>)</summary>
+                         <ul><li><a href="#notifications">View All Notifications</a></li><hr><li>Notification Preview 1</li><li>Notification Preview 2</li></ul>
+                    </details>
+                </li>
+                <li>
+                    <details>
+                        <summary>👤 [My User Name]</summary>
+                         <ul>
+                            <li><a href="#profile-me">My Profile</a></li>
+                            <!-- [IF ROLE = Connector] --><li><a href="#portfolio-connector-view">My Portfolio</a></li><!-- [END IF] -->
+                            <li><a href="#dashboard">Dashboard</a></li>
+                            <li><a href="#payment-history">Payment History</a></li>
+                            <li><a href="#profile-me-edit">Settings</a></li>
+                             <!-- [IF ROLE = Admin] --><li><hr></li><li><a href="#admin-dashboard">Admin Panel</a></li><!-- [END IF] -->
+                            <li><hr></li><li><button type="button" class="button-link">[Logout]</button></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Dashboard Page (Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="dashboard">
+        <h1>Dashboard</h1>
+        <p>Welcome back, [User Name]!</p>
+
+        <!-- ================== CREATOR (CLIENT) DASHBOARD VIEW ================== -->
+        <!-- [IF ROLE = Creator] -->
+        <section style="border-color: blue;"> <!-- Visual distinction for wireframe -->
+            <h2>My Job Postings (Creator View)</h2>
+            <div style="margin-bottom: 1em;"><a href="#job-post"><button class="button-positive">+ Post a New Job</button></a></div>
+            <div class="job-card">
+                <h3><a href="#job-detail-creator-view-1">[Job Title A - Needs Editor]</a></h3>
+                <p>Status: <span class="status-label status-open">Open</span> | Applicants: <a href="#job-applicants-view-1">[3]</a> | Posted: [Date]</p>
+                <a href="#job-detail-creator-view-1"><button class="button-secondary">View Details & Applicants</button></a>
+            </div>
+             <div class="job-card">
+                <h3><a href="#job-detail-creator-view-2">[Job Title B - In Progress]</a></h3>
+                <p>Status: <span class="status-label status-inprogress">In Progress</span> | Connector: <a href="#profile/connector123">[Connector Name X]</a></p>
+                <p>Posted: [Date] | Deadline: [Date]</p>
+                 <a href="#messages/chat123"><button>Message Connector</button></a>
+                 <a href="#job-detail-creator-view-2"><button class="button-secondary">View Job Details</button></a>
+            </div>
+            <div class="job-card">
+                <h3><a href="#job-detail-creator-view-3">[Job Title C - Awaiting Payment]</a></h3>
+                <p>Status: <span class="status-label status-awaitingpayment">Awaiting Payment</span> | Connector: <a href="#profile/connector456">[Connector Name Y]</a></p>
+                <p>Posted: [Date]</p>
+                 <a href="#job-detail-creator-view-3"><button class="button-positive">Review & Pay Now</button></a>
+            </div>
+            <div class="job-card">
+                <h3><a href="#job-detail-creator-view-4">[Job Title D - Completed]</a></h3>
+                <p>Status: <span class="status-label status-paid">Paid & Completed</span> | Connector: <a href="#profile/connector789">[Connector Name Z]</a></p>
+                <p>Completed: [Date]</p>
+                 <!-- [Phase 2: Leave Review Button] -->
+            </div>
+            <!-- Placeholder: Link to view all posted jobs -->
+        </section>
+        <!-- [END IF Creator] -->
+
+        <!-- ================== CONNECTOR (SERVICE PROVIDER) DASHBOARD VIEW ================== -->
+        <!-- [IF ROLE = Connector] -->
+        <section style="border-color: green;"> <!-- Visual distinction for wireframe -->
+            <h2>My Work (Connector View)</h2>
+             <div class="job-card">
+                <h3><a href="#job-detail-connector-view-1">[Job Title B - Assigned to Me]</a></h3>
+                <p>Status: <span class="status-label status-inprogress">In Progress</span> | Client: <a href="#profile/creator789">[Creator Name A]</a></p>
+                 <p>Deadline: [Date]</p>
+                 <a href="#messages/chat123"><button>Message Creator</button></a>
+                 <a href="#job-detail-connector-view-1"><button class="button-secondary">View Job / Update Status</button></a>
+            </div>
+             <div class="job-card">
+                <h3><a href="#job-detail-connector-view-2">[Job Title D - Just Assigned]</a></h3>
+                 <p>Status: <span class="status-label status-assigned">Assigned</span> | Client: <a href="#profile/creator012">[Creator Name B]</a></p>
+                  <a href="#job-detail-connector-view-2"><button class="button-positive">Start Work (Mark In Progress)</button></a>
+                  <a href="#messages/chat456"><button>Message Creator</button></a>
+            </div>
+             <div class="job-card">
+                <h3><a href="#job-detail-connector-view-3">[Job Title E - Completed, Awaiting Payment]</a></h3>
+                 <p>Status: <span class="status-label status-awaitingpayment">Awaiting Payment</span> | Client: <a href="#profile/creator345">[Creator Name C]</a></p>
+                  <a href="#messages/chat789"><button>Message Creator</button></a>
+                  <a href="#job-detail-connector-view-3"><button class="button-secondary">View Job Details</button></a>
+            </div>
+            <!-- Placeholder: Link to view all assigned jobs -->
+             <!-- Deferred MVP: Link to view My Applications -->
+             <div style="margin-top: 1.5em;">
+                 <a href="#jobs"><button class="button-positive">Find New Jobs</button></a>
+                 <a href="#portfolio-connector-view"><button>View My Portfolio</button></a>
+             </div>
+        </section>
+        <!-- [END IF Connector] -->
+
+         <!-- ================== ADMIN DASHBOARD VIEW ================== -->
+        <!-- [IF ROLE = Admin] -->
+        <section style="border-color: red;"> <!-- Visual distinction for wireframe -->
+            <h2>Admin Dashboard</h2>
+            <div class="placeholder-block">
+                <h3>Platform Stats</h3>
+                <p>Users: [Count] | Jobs (All Statuses): [Count] | Active Jobs: [Count]</p>
+                <p><a href="#admin-users"><button>View/Manage Users</button></a> <a href="#admin-jobs"><button>View/Manage Jobs</button></a></p>
+            </div>
+        </section>
+        <!-- [END IF Admin] -->
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Footer (Standard) === -->
+    <!-- ====================================================== -->
+    <footer>
+         <!-- Footer content -->
+        <p style="text-align: center; margin-top: 1em; font-size: 0.85em; color: #6c757d;">© [Year] Creative/Connect</p>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative/Connect MVP - Visual Wireframes (Corrected Roles + Apps 2)</title>
+    <style>
+        /* --- Using the SAME Wireframe Specific CSS from previous responses --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #333; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        hr { margin: 2em 0; border: 0; border-top: 2px dashed #ccc; }
+        section { background-color: #ffffff; border: 1px solid #dee2e6; padding: 1.5em; margin-bottom: 1.5em; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-radius: 4px; }
+        h1, h2, h3, h4 { margin: 1em 0 0.5em 0; padding: 0; color: #111; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2em; }
+        h1 { font-size: 1.8em; border-bottom-width: 2px; } h2 { font-size: 1.5em; } h3 { font-size: 1.2em; border-bottom: none; }
+        p, ul, ol, table, form, div { margin: 0.5em 0; }
+        a { color: #007bff; text-decoration: none; } a:hover { text-decoration: underline; }
+        header, footer { background-color: #e9ecef; border: 1px solid #ced4da; padding: 1em 1.5em; margin-bottom: 1.5em; border-radius: 4px; }
+        label { display: block; margin-top: 0.8em; margin-bottom: 0.2em; font-weight: bold; font-size: 0.9em; color: #555; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="date"], select, textarea { display: block; width: calc(100% - 1.2em); padding: 0.6em; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; background-color: #fff; margin-bottom: 0.5em; }
+        textarea { resize: vertical; }
+        button, input[type="submit"] { background-color: #f0f0f0; border: 1px solid #adb5bd; color: #333; padding: 0.6em 1.2em; border-radius: 4px; cursor: pointer; font-size: 1em; margin-top: 0.5em; margin-right: 0.5em; }
+        button[type="submit"] { background-color: #007bff; color: white; border-color: #007bff; font-weight: bold; }
+        button:hover, input[type="submit"]:hover { background-color: #0056b3; border-color: #0056b3; color: white;}
+        .button-secondary { background-color: #6c757d; color: white; border-color: #6c757d;}
+        .button-secondary:hover { background-color: #5a6268; border-color: #5a6268;}
+        .button-positive { background-color: #198754; color: white; border-color: #198754;}
+        .button-positive:hover { background-color: #157347; border-color: #146c43;}
+        .button-danger { background-color: #dc3545; color: white; border-color: #dc3545;}
+        .button-danger:hover { background-color: #bb2d3b; border-color: #b02a37;}
+        .button-link { background: none; border: none; color: #007bff; padding: 0; font-size: inherit; cursor: pointer; text-decoration: underline;}
+        .placeholder-block { border: 2px dashed #adb5bd; padding: 1.5em; margin: 1em 0; background-color: #f8f9fa; text-align: center; color: #6c757d; border-radius: 4px; font-style: italic; }
+        .job-card { border: 1px solid #ced4da; background-color: #fff; padding: 1em; margin-bottom: 1em; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        .job-card h3 { margin-top: 0; border-bottom: none; font-size: 1.1em;} .job-card p { margin: 0.2em 0; font-size: 0.9em; }
+        .tags span { background: #e9ecef; padding: 0.2em 0.6em; border-radius: 10px; font-size: 0.8em; margin-right: 0.4em; display: inline-block; margin-bottom: 0.3em;}
+        .profile-header-small { display: flex; gap: 1em; align-items: center; background: #f8f9fa; padding: 0.8em; border-radius: 4px; border: 1px solid #eee; margin-bottom: 1em;}
+        .profile-header-small .avatar { width: 50px; height: 50px; border-radius: 50%; background-color: #ccc; flex-shrink: 0; text-align: center; line-height: 50px; font-size: 0.7em; color: #666;}
+        .profile-header-small .info strong { font-size: 1.1em; display: block;}
+        .profile-header-small .info .small-text { margin: 0; }
+        .status-label { font-weight: bold; display: inline-block; padding: 0.2em 0.6em; border-radius: 4px; font-size: 0.8em; margin-left: 0.5em;}
+        .status-open { background-color: #cff4fc; color: #055160;} .status-assigned { background-color: #cfe2ff; color: #0a58ca;}
+        .status-inprogress { background-color: #fff3cd; color: #664d03;} .status-awaitingpayment { background-color: #e2d9f3; color: #4a1a8a;}
+        .status-paid { background-color: #d1e7dd; color: #0f5132;} .status-cancelled { background-color: #f8d7da; color: #842029;}
+        .small-text { font-size: 0.85em; color: #6c757d; }
+        .action-bar { background: #f8f9fa; padding: 1em; border: 1px solid #eee; border-radius: 4px; margin-top: 1.5em; text-align: right;}
+        .action-bar button { margin-left: 0.5em; }
+        .note-text { font-style: italic; color: #6c757d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <!-- ====================================================== -->
+    <!-- === Header (Assume logged in - Placeholder) === -->
+    <!-- ====================================================== -->
+    <header> [Standard Authenticated Header Placeholder - Corrected Roles] </header>
+
+    <hr>
+
+     <!-- ====================================================== -->
+    <!-- === Job Discovery / List Page (/jobs) (Connector View - Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="jobs">
+        <h1>Find Editing Work</h1> <!-- Changed Title -->
+        <p class="note-text">Browse jobs posted by Creators seeking professional Connectors.</p> <!-- Corrected Roles -->
+        <div style="margin-bottom: 1.5em;">
+            <input type="search" id="job-search-connector" placeholder="Search job titles or descriptions..." style="width: 60%; padding: 0.8em;">
+            <button type="button" style="padding: 0.8em 1.5em;">Search Jobs</button>
+        </div>
+        <div style="display: flex; gap: 1.5em;">
+            <aside style="width: 25%;">
+                <h4>Filter By</h4>
+                <div>
+                    <label for="filter-tags-connector">Required Skills</label>
+                    <input type="text" id="filter-tags-connector" placeholder="e.g., Premiere Pro, Motion Graphics">
+                     <p class="small-text">[Enter skills the job requires]</p>
+                </div>
+                <div>
+                    <label>Budget Range Offered (INR)</label>
+                    <div style="display: flex; align-items: center; gap: 0.5em;">
+                        Min Offer: <input type="number" placeholder="Min" style="width: 80px;">
+                        Max Offer: <input type="number" placeholder="Max" style="width: 80px;">
+                    </div>
+                </div>
+                 <div>
+                    <label for="filter-length-connector">Job Length</label>
+                    <select id="filter-length-connector">
+                        <option value="">All Lengths</option>
+                        <option value="Short">Short (0-10 min)</option>
+                        <option value="Medium">Medium (10-30 min)</option>
+                        <option value="Long">Long (30+ min)</option>
+                    </select>
+                </div>
+                <button type="button" style="margin-top: 1.5em; width: 100%;">Apply Filters</button>
+            </aside>
+            <main style="width: 75%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em; border-bottom: 1px solid #eee; padding-bottom: 0.5em;">
+                    <span class="small-text">[Showing 1-10 of 45 open jobs]</span>
+                    <div>
+                        <label for="sort-jobs-connector" style="display: inline; margin: 0 0.5em 0 0; font-weight: normal; font-size: 0.9em;">Sort by:</label>
+                        <select id="sort-jobs-connector" style="display: inline-block; width: auto; padding: 0.4em;">
+                            <option value="created_at_desc">Newest First</option>
+                            <option value="budget_min_asc">Budget: Low to High</option>
+                            <option value="budget_max_desc">Budget: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Job List Grid (Connector View) -->
+                 <div class="job-card">
+                     <h3><a href="#job-detail-connector-view-1">[Job Title Posted by Creator A]</a></h3>
+                     <p>Budget: ₹150 - ₹250 | Length: Medium</p>
+                     <p><span class="small-text">Required Skills:</span> <span class="tags"><span>Premiere Pro</span><span>Color Correction</span></span></p>
+                     <p><span class="small-text">Creator (Client):</span> <a href="#profile/creator123">[Creator Name A]</a> | <span class="small-text">Posted: [Date]</span></p>
+                     <a href="#job-detail-connector-view-1"><button>View Details & Apply</button></a>
+                 </div>
+                 <div class="job-card">
+                      <h3><a href="#job-detail-connector-view-2">[Another Job Title by Creator B]</a></h3>
+                     <p>Budget: ₹5000 - ₹10000 | Length: Long</p>
+                      <p><span class="small-text">Required Skills:</span> <span class="tags"><span>DaVinci Resolve</span><span>Documentary</span></span></p>
+                     <p><span class="small-text">Creator (Client):</span> <a href="#profile/creator456">[Creator Name B]</a> | <span class="small-text">Posted: [Date]</span></p>
+                     <a href="#job-detail-connector-view-2"><button>View Details & Apply</button></a>
+                 </div>
+                 <!-- More job card placeholders -->
+                <div style="text-align: center; margin-top: 1.5em;">
+                    <button type="button">< Prev</button>
+                    <span style="padding: 0 1em;">Page 1 of 5</span>
+                    <button type="button">Next ></button>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Job Detail Page (/jobs/{jobId}) (Corrected Roles & Actions + Application Context) === -->
+    <!-- ====================================================== -->
+    <section id="job-detail-page">
+        <!-- Breadcrumb Placeholder -->
+        <p class="small-text"><a href="#jobs">[Job Discovery / My Jobs]</a> > [Job Title Here]</p>
+
+        <h1>[Job Title Here: Edit Weekly YouTube Vlog]</h1>
+
+        <!-- Job Status / Meta Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em; background: #f8f9fa; padding: 0.8em; border-radius: 4px;">
+            <div>
+                <span style="margin-right: 1.5em;"><strong>Budget:</strong> ₹[150] - ₹[250] INR</span>
+                <span style="margin-right: 1.5em;"><strong>Length:</strong> [Medium]</span>
+                <span><strong>Deadline:</strong> [August 15, 2024]</span>
+            </div>
+            <div>
+                <strong>Status:</strong> <span class="status-label status-awaitingpayment">[Awaiting Payment]</span> <!-- Example status -->
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5em;">
+            <!-- Main Job Content -->
+            <main style="width: 70%;">
+                <h2>Job Description</h2>
+                <p>[Full detailed description text placeholder...]</p>
+
+                <h3 style="margin-top: 1.5em;">Required Skills</h3>
+                 <div class="tags">
+                     <span>Premiere Pro</span><span>Color Correction</span><span>YouTube</span>
+                 </div>
+
+                <h3 style="margin-top: 1.5em;">Reference Files from Creator</h3>
+                 <ul>
+                     <li><a href="#" target="_blank">📄 [style_guide.pdf]</a> ([1MB])</li>
+                 </ul>
+
+                 <!-- Communication Section Placeholder -->
+                 <div style="margin-top: 2em; border-top: 1px solid #eee; padding-top: 1em;">
+                    <h3>Project Communication</h3>
+                    <a href="#messages/chat123"><button>Go to Conversation</button></a>
+                 </div>
+
+                 <!-- Applicants Section (Visible to Creator Owner) -->
+                 <!-- [IF ROLE = Creator AND User IS CreatorOwner AND Job Status IN (Open, Assigned)] -->
+                 <div style="margin-top: 2em; border-top: 1px solid #eee; padding-top: 1em;">
+                    <h3>Applicants ([Applicant Count])</h3>
+                    <!-- [IF applications exist] -->
+                    <div class="applicant-list-placeholder">
+                        <div class="applicant-card" style="border: 1px dashed #ccc; padding: 0.5em; margin-bottom: 0.5em; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong><a href="#profile/connector123">[Connector Name X]</a></strong> (<span class="small-text">[Connector-Pro]</span>)<br>
+                                <span class="small-text">Applied: [Date] | Skills: [Skill1, Skill2] | <a href="[Portfolio Link]" target="_blank">Portfolio</a></span><br>
+                                <em style="font-size: 0.9em;">"[Optional application message snippet...]"</em>
+                            </div>
+                            <div>
+                                <button type="button" class="button-secondary" style="padding: 0.4em 0.8em;">Message</button>
+                                <button type="button" class="button-positive" style="padding: 0.4em 0.8em;">Assign this Connector</button>
+                            </div>
+                        </div>
+                        <div class="applicant-card" style="border: 1px dashed #ccc; padding: 0.5em; margin-bottom: 0.5em; display: flex; justify-content: space-between; align-items: center;">
+                             <div>
+                                <strong><a href="#profile/connector456">[Connector Name Y]</a></strong> (<span class="small-text">[Connector-SemiPro]</span>)<br>
+                                <span class="small-text">Applied: [Date] | Skills: [Skill3] | <a href="[Portfolio Link]" target="_blank">Portfolio</a></span><br>
+                                <em style="font-size: 0.9em;">"[Another message...]"</em>
+                            </div>
+                             <div>
+                                <button type="button" class="button-secondary" style="padding: 0.4em 0.8em;">Message</button>
+                                <button type="button" class="button-positive" style="padding: 0.4em 0.8em;">Assign this Connector</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- [ELSE] -->
+                    <!-- <p class="note-text">No applications received yet.</p> -->
+                    <!-- [END IF applications exist] -->
+                 </div>
+                  <!-- [END IF Creator Owner] -->
+
+            </main>
+
+            <!-- Sidebar -->
+            <aside style="width: 30%; border-left: 1px solid #eee; padding-left: 1.5em;">
+                <h4>Creator (Client)</h4>
+                 <div class="profile-header-small">
+                     <div class="avatar">[Creator Pic]</div>
+                     <div class="info">
+                         <strong><a href="#profile/creator123">[Creator Name A]</a></strong>
+                         <span class="small-text">[Creator-SmallBusiness]</span>
+                     </div>
+                 </div>
+                 <!-- [IF LoggedInUser != CreatorID] -->
+                 <button type="button" style="width: 100%;">Message Creator</button>
+                  <!-- [END IF] -->
+
+
+                <!-- Assigned Connector Info -->
+                <!-- [IF Job Status >= Assigned] -->
+                <h4 style="margin-top: 1.5em;">Assigned Connector</h4>
+                 <div class="profile-header-small">
+                     <div class="avatar">[Connector Pic]</div>
+                     <div class="info">
+                         <strong><a href="#profile/connector456">[Connector Name Y]</a></strong>
+                         <span class="small-text">[Connector-Professional]</span>
+                     </div>
+                 </div>
+                 <!-- [IF LoggedInUser != ConnectorID] -->
+                  <button type="button" style="width: 100%;">Message Connector</button>
+                  <!-- [END IF] -->
+                 <!-- [END IF Job Status >= Assigned] -->
+                 <!-- [ELSE IF Job Status = Open] -->
+                 <!-- <p class="note-text" style="margin-top: 1.5em;">A Connector has not been assigned yet.</p> -->
+                 <!-- [END IF] -->
+
+            </aside>
+        </div>
+
+        <!-- Contextual Action Bar (Corrected Roles) -->
+        <div class="action-bar">
+            <!-- === Actions for Connector === -->
+            <!-- Apply Button -->
+            <!-- [IF ROLE = Connector AND Job Status = Open AND User Has NOT Applied] -->
+            <button type="button" class="button-positive">[Apply for this Job]</button>
+            <!-- [END IF] -->
+             <!-- Applied Indicator -->
+             <!-- [IF ROLE = Connector AND User HAS Applied AND Job Status = Open] -->
+            <span class="note-text">[You have applied for this job]</span>
+             <!-- [END IF] -->
+
+            <!-- Connector Workflow Actions -->
+            <!-- [IF ROLE = Connector AND User IS AssignedConnector AND Job Status = Assigned] -->
+            <button type="button" class="button-positive">[Start Work (Mark In Progress)]</button>
+            <!-- [END IF] -->
+            <!-- [IF ROLE = Connector AND User IS AssignedConnector AND Job Status = InProgress] -->
+            <button type="button" class="button-positive">[Mark Work Complete (Submit)]</button>
+            <!-- [END IF] -->
+
+            <!-- === Actions for Creator (Owner) === -->
+             <!-- Assign Button (Now primarily handled via Applicant List view, but could be fallback) -->
+            <!-- [IF ROLE = Creator AND User IS CreatorOwner AND Job Status = Open] -->
+             <a href="#job-applicants-view-1"><button type="button">[View Applicants ([Count])]</button></a>
+             <!-- <button type="button">[Assign Connector Manually - Placeholder]</button> -->
+             <button type="button" class="button-danger">[Cancel Job]</button>
+            <!-- [END IF] -->
+
+             <!-- Payment Button -->
+            <!-- [IF ROLE = Creator AND User IS CreatorOwner AND Job Status = AwaitingPayment] -->
+             <button type="button" class="button-positive">[Initiate Payment via Razorpay]</button>
+              <button type="button" class="button-danger">[Cancel Job]</button>
+            <!-- [END IF] -->
+
+              <!-- Cancel Button for other states -->
+            <!-- [IF ROLE = Creator AND User IS CreatorOwner AND Job Status IN (Assigned, InProgress)] -->
+             <button type="button" class="button-danger">[Cancel Job]</button>
+            <!-- [END IF] -->
+
+             <!-- Message buttons available contextually based on participants -->
+             <button type="button" class="button-secondary">[Message Participant Placeholder]</button>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Job Posting Form (/jobs/post) (Creator View - Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="job-post">
+        <h2>Post a New Job</h2>
+        <p class="note-text">Describe the editing project you need help with.</p>
+        <form action="#job-detail-page" method="post">
+            <div>
+                <label for="post-title-cr">Job Title *</label>
+                <input type="text" id="post-title-cr" name="title" required maxlength="200" placeholder="e.g., Edit YouTube Travel Vlog, Create Social Media Ad">
+            </div>
+            <div>
+                <label for="post-desc-cr">Detailed Description *</label>
+                <textarea id="post-desc-cr" name="description" rows="8" required placeholder="Scope, style, source footage, deliverables..."></textarea>
+            </div>
+             <div>
+                <label for="post-length-cr">Expected Final Video Length *</label>
+                <select id="post-length-cr" name="job_length_category" required>
+                    <option value="" disabled selected>-- Select Length --</option>
+                    <option value="Short">Short (~0-10 min)</option>
+                    <option value="Medium">Medium (~10-30 min)</option>
+                    <option value="Long">Long (~30+ min)</option>
+                </select>
+            </div>
+             <div>
+                <label for="post-format-cr">Required Output File Format (Optional)</label>
+                <input type="text" id="post-format-cr" name="required_file_format" maxlength="50" placeholder="e.g., MP4 H.264, ProRes 422">
+            </div>
+            <div>
+                <label>Budget Range (INR) *</label>
+                 <div style="display: flex; align-items: center; gap: 0.5em;">
+                    Min Offer: <input type="number" name="budget_min" required min="0" step="0.01" placeholder="100">
+                    Max Offer: <input type="number" name="budget_max" required min="0" step="0.01" placeholder="500">
+                     <span>INR</span>
+                </div>
+            </div>
+             <div>
+                <label for="post-deadline-cr">Desired Deadline (Optional)</label>
+                <input type="date" id="post-deadline-cr" name="deadline">
+            </div>
+            <div>
+                <label for="post-skills-cr">Required Skills / Software (Optional, Comma-separated)</label>
+                <input type="text" id="post-skills-cr" name="required_skill_tags_input" placeholder="e.g., Premiere Pro, After Effects, Fast Turnaround">
+                 <p class="small-text">[Helps Connectors find your job.]</p>
+            </div>
+             <div>
+                <label for="post-attachments-cr">Attach Example Files / References (Optional, Max 5 files, 10MB each)</label>
+                <input type="file" id="post-attachments-cr" name="attachments" multiple>
+                <!-- [UI Placeholder to show files selected] -->
+             </div>
+            <div style="margin-top: 1.5em;">
+                <button type="submit">Post This Job</button>
+                <a href="#dashboard"><button type="button" class="button-secondary">Cancel</button></a>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Footer (Standard) === -->
+    <!-- ====================================================== -->
+    <footer> [Standard Footer Placeholder] </footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative/Connect MVP - Visual Wireframes (Corrected Roles + Apps 3 - Final)</title>
+    <style>
+        /* --- Using the SAME Wireframe Specific CSS from previous responses --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #333; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        hr { margin: 2em 0; border: 0; border-top: 2px dashed #ccc; }
+        section { background-color: #ffffff; border: 1px solid #dee2e6; padding: 1.5em; margin-bottom: 1.5em; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-radius: 4px; }
+        h1, h2, h3, h4 { margin: 1em 0 0.5em 0; padding: 0; color: #111; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2em; }
+        h1 { font-size: 1.8em; border-bottom-width: 2px; } h2 { font-size: 1.5em; } h3 { font-size: 1.2em; border-bottom: none; }
+        p, ul, ol, table, form, div { margin: 0.5em 0; }
+        a { color: #007bff; text-decoration: none; } a:hover { text-decoration: underline; }
+        header, footer { background-color: #e9ecef; border: 1px solid #ced4da; padding: 1em 1.5em; margin-bottom: 1.5em; border-radius: 4px; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.5em; align-items: center; } nav ul li { margin: 0; } footer ul { justify-content: center; }
+        label { display: block; margin-top: 0.8em; margin-bottom: 0.2em; font-weight: bold; font-size: 0.9em; color: #555; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="date"], select, textarea { display: block; width: calc(100% - 1.2em); padding: 0.6em; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; background-color: #fff; margin-bottom: 0.5em; }
+        textarea { resize: vertical; } input[type="checkbox"], input[type="radio"] { margin-right: 0.5em; }
+        button, input[type="submit"] { background-color: #f0f0f0; border: 1px solid #adb5bd; color: #333; padding: 0.6em 1.2em; border-radius: 4px; cursor: pointer; font-size: 1em; margin-top: 0.5em; margin-right: 0.5em; }
+        button[type="submit"] { background-color: #007bff; color: white; border-color: #007bff; font-weight: bold; }
+        button:hover, input[type="submit"]:hover { background-color: #0056b3; border-color: #0056b3; color: white;}
+        .button-secondary { background-color: #6c757d; color: white; border-color: #6c757d;}
+        .button-secondary:hover { background-color: #5a6268; border-color: #5a6268;}
+        .button-link { background: none; border: none; color: #007bff; padding: 0; font-size: inherit; cursor: pointer; text-decoration: underline;}
+        .profile-header { display: flex; gap: 1.5em; align-items: flex-start; margin-bottom: 1.5em; padding-bottom: 1em; border-bottom: 1px solid #eee;}
+        .profile-header .avatar { width: 100px; height: 100px; border-radius: 50%; background-color: #ccc; flex-shrink: 0; text-align: center; line-height: 100px; font-size: 0.8em; color: #666;}
+        .profile-header .info h1 { margin: 0 0 0.2em 0; border: none;}
+        .profile-header .info p { margin: 0.1em 0; font-size: 0.95em;}
+        .section { margin-top: 2em; }
+        .tags span { background: #e9ecef; padding: 0.2em 0.6em; border-radius: 10px; font-size: 0.8em; margin-right: 0.4em; display: inline-block; margin-bottom: 0.3em;}
+        table { width: 100%; border-collapse: collapse; margin-top: 1em; } th, td { border: 1px solid #dee2e6; padding: 0.6em 0.8em; text-align: left; vertical-align: top; font-size: 0.9em;}
+        th { background-color: #e9ecef; font-weight: bold; } tbody tr:nth-child(odd) { background-color: #f8f9fa; }
+        .small-text { font-size: 0.85em; color: #6c757d; }
+        .note-text { font-style: italic; color: #6c757d; font-size: 0.9em; }
+        .notification-item { padding: 0.8em; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .notification-item.unread { background-color: #e7f3ff; font-weight: bold; }
+        .notification-item .content { flex-grow: 1; margin-right: 1em; }
+        .notification-item .content p { margin: 0; }
+        .notification-item .content small { display: block; font-size: 0.8em; color: #666; margin-top: 0.2em; font-weight: normal; }
+        .notification-item .actions button { font-size: 0.8em; padding: 0.3em 0.6em; margin: 0; background: none; border: none; color: #007bff; cursor: pointer;}
+        .notification-item .actions button:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- ====================================================== -->
+    <!-- === Header (Assume logged in - Placeholder) === -->
+    <!-- ====================================================== -->
+    <header> [Standard Authenticated Header Placeholder - Corrected Roles] </header>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === User Profile View Page (Own Profile - /profile/me - CORRECTED ROLES) === -->
+    <!-- ====================================================== -->
+    <section id="profile-me">
+         <div class="profile-header">
+            <div class="avatar">[My Avatar]</div>
+            <div class="info" style="flex-grow: 1;">
+                <h1>[My Full Name]</h1>
+                <p><strong>Role:</strong> [My Role Level - e.g., Creator-SmallBusiness or Connector-Professional]</p>
+                <p><strong>Email:</strong> [my.email@example.com] (Private)</p>
+                <p><a href="#profile-me-edit"><button class="button-secondary" style="padding: 0.4em 0.8em; font-size: 0.9em;">Edit Profile</button></a></p>
+            </div>
+         </div>
+
+         <div class="section">
+            <h3>About Me / My Company</h3>
+            <p>[My bio text placeholder... Information about me as a client or service provider.]</p>
+         </div>
+
+         <!-- == CONNECTOR SPECIFIC PROFILE SECTIONS == -->
+         <!-- [IF ROLE = Connector] -->
+         <div class="section">
+            <h3>My Skills</h3>
+             <div class="tags">
+                 <span>Premiere Pro</span><span>After Effects</span><span>Color Grading</span>
+             </div>
+         </div>
+         <div class="section">
+            <h3>My Portfolio Link</h3>
+            <p>View my work: <a href="[my_portfolio_link]" target="_blank">[my_portfolio_link]</a></p>
+            <p class="note-text">[Advanced portfolio management coming soon]</p>
+         </div>
+          <!-- [Phase 2: Display Reviews Received (as Connector)] -->
+         <!-- [END IF Connector] -->
+
+          <!-- == CREATOR SPECIFIC PROFILE SECTIONS == -->
+          <!-- [IF ROLE = Creator] -->
+          <div class="section">
+                <h3>My Open Jobs</h3>
+                 <p class="note-text">[Placeholder: Maybe show 1-2 open jobs here, link to dashboard]</p>
+                 <a href="#dashboard"><button>View My Posted Jobs</button></a>
+          </div>
+          <!-- [Phase 2: Display Reviews Received (as Creator)] -->
+          <!-- [END IF Creator] -->
+
+    </section>
+
+    <hr>
+
+     <!-- ====================================================== -->
+    <!-- === User Profile Edit Page (/profile/me/edit - Corrected Roles) === -->
+    <!-- ====================================================== -->
+     <section id="profile-me-edit">
+        <h1>Edit My Profile</h1>
+         <form action="#profile-me" method="post"> <!-- Simulates saving -->
+            <div>
+                <label for="edit-name-corr2">Full Name *</label>
+                <input type="text" id="edit-name-corr2" name="name" value="[Current Name]" required>
+            </div>
+             <div>
+                 <label for="edit-pic-corr2">Profile Picture (Max 2MB)</label>
+                 <div style="display: flex; align-items: center; gap: 1em;">
+                     <div class="placeholder-block" style="width: 80px; height: 80px; border-radius: 50%; margin: 0;">[Pic]</div>
+                     <input type="file" id="edit-pic-corr2" name="profileImage" accept="image/jpeg,image/png,image/gif">
+                 </div>
+             </div>
+            <div>
+                <label for="edit-bio-corr2">Bio (Max 500 characters)</label>
+                <textarea id="edit-bio-corr2" name="bio" rows="5">[Current Bio]</textarea>
+            </div>
+
+            <!-- [IF ROLE = Connector] -->
+            <div class="section" style="border: 1px dashed green; padding: 1em; margin-top: 1em;">
+                <h4>Connector Details</h4>
+                <div>
+                    <label for="edit-skills-corr2">My Skill Tags (Comma-separated)</label>
+                    <input type="text" id="edit-skills-corr2" name="skill_tags_input" value="Premiere Pro, After Effects" placeholder="List your editing skills & software...">
+                     <p class="small-text">[Helps Creators find you.]</p>
+                </div>
+                 <div>
+                    <label for="edit-portfolio-corr2">My External Portfolio Link (Optional)</label>
+                    <input type="url" id="edit-portfolio-corr2" name="portfolio_external_link" value="[current link]" placeholder="https://yourwork.com">
+                     <p class="small-text">[Showcase your best work.]</p>
+                </div>
+            </div>
+             <!-- [END IF Connector] -->
+
+            <div style="margin-top: 1.5em;">
+                <button type="submit">Save Profile Changes</button>
+                 <a href="#profile-me"><button type="button" class="button-secondary">Cancel</button></a>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Connector Portfolio View Page (/profile/{connectorId}/portfolio - Conceptual) === -->
+    <!-- ====================================================== -->
+    <section id="portfolio-connector-view">
+        <!-- Integrated into Public Profile View or separate page -->
+        <div class="profile-header">
+            <div class="avatar">[Connector Avatar]</div>
+            <div class="info">
+                <h1>[Connector Full Name]'s Portfolio</h1>
+                <p>[Connector Role Level]</p>
+                 <p><a href="#profile/connectorId">[View Full Profile]</a> <button type="button" class="button-secondary" style="padding: 0.4em 0.8em; font-size: 0.9em;">Message</button></p>
+            </div>
+        </div>
+
+         <div class="section">
+            <h3>Skills</h3>
+             <div class="tags"><span>Skill Tag 1</span><span>Skill Tag 2</span></div>
+         </div>
+         <div class="section">
+            <h3>Portfolio Link</h3>
+            <p><a href="[connector_portfolio_link]" target="_blank"><button>Visit External Portfolio</button></a></p>
+         </div>
+          <div class="section">
+                <h3>Work Showcase (Phase 2+)</h3>
+                <div class="placeholder-block">[Placeholder for gallery/grid of portfolio items hosted on the platform]</div>
+          </div>
+           <div class="section">
+                <h3>Client Reviews (Phase 2+)</h3>
+                <div class="placeholder-block">[Placeholder for displaying ratings and reviews received from Creators]</div>
+          </div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Payment History Page (/payments/history - Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="payment-history">
+        <h1>Payment History</h1>
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Direction</th><th>Job Title</th><th>Amount (INR)</th><th>Status</th><th>Other Party</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>[Date]</td><td>[Sent/Received]</td><td><a href="#">[Job Title]</a></td><td>[Amount]</td><td>[Status]</td><td><a href="#">[Other User Name]</a></td></tr>
+                <!-- More rows -->
+            </tbody>
+        </table>
+        <div class="placeholder-block">[Pagination Controls]</div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Notifications Page (/notifications - Corrected Roles + Apps) === -->
+    <!-- ====================================================== -->
+     <section id="notifications">
+        <h1>Notifications</h1>
+        <div style="text-align: right; margin-bottom: 1em;">
+            <button type="button" class="button-secondary">[Mark All as Read]</button>
+        </div>
+        <div>
+             <!-- Example: New Application (for Creator) -->
+             <div class="notification-item unread">
+                 <div class="content">
+                    <p><strong>New Application:</strong> Connector <a href="#profile/connector123">[Connector Name X]</a> applied to your job <a href="#jobs/job-abc/applicants">'Edit Weekly Vlog'</a>.</p>
+                    <small>[Date/Time]</small>
+                 </div>
+                 <div class="actions"><button class="button-link">[Mark Read]</button></div>
+            </div>
+             <!-- Example: Job Assigned (for Connector) -->
+            <div class="notification-item unread">
+                <div class="content">
+                    <p><strong>Job Assigned:</strong> Creator <a href="#profile/creator-A">[Creator Name A]</a> assigned you to the job <a href="#jobs/job-assign-1">'Urgent Social Edits'</a>.</p>
+                    <small>[Date/Time]</small>
+                </div>
+                 <div class="actions"><button class="button-link">[Mark Read]</button></div>
+            </div>
+             <!-- Example: Work Submitted (for Creator) -->
+             <div class="notification-item">
+                 <div class="content">
+                    <p><strong>Work Submitted:</strong> Connector <a href="#profile/connector-B">[Connector Name Y]</a> marked <a href="#jobs/job-payme-2">'Edit Weekly YouTube Vlog'</a> as complete.</p>
+                    <small>[Date/Time]</small>
+                 </div>
+                 <div class="actions"><a href="#jobs/job-payme-2"><button>View & Pay</button></a> <button class="button-link">[Mark Read]</button></div>
+            </div>
+             <!-- Example: Payment Success (for Connector) -->
+            <div class="notification-item">
+                 <div class="content">
+                     <p><strong>Payment Received:</strong> ₹200.00 received from <a href="#profile/creator-A">[Creator Name A]</a> for job <a href="#jobs/job-payme-2">'Edit Weekly YouTube Vlog'</a>.</p>
+                     <small>[Date/Time]</small>
+                 </div>
+                  <div class="actions"><button class="button-link">[Mark Read]</button></div>
+            </div>
+             <!-- More notifications -->
+        </div>
+         <div class="placeholder-block">[Pagination Controls]</div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Admin User List View (/admin/users - Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="admin-users">
+        <h1>Admin: User Management</h1>
+         <div class="placeholder-block">[Search/Filter Controls Placeholder]</div>
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Created At</th><th>Actions</th></tr></thead>
+            <tbody><tr><td>[uuid]</td><td>[Name]</td><td>[Email]</td><td>[Role]</td><td>[Date]</td><td><a href="#">View</a></td></tr> <!-- More rows --></tbody>
+        </table>
+         <div class="placeholder-block">[Pagination Controls]</div>
+    </section>
+
+    <hr>
+
+     <!-- ====================================================== -->
+    <!-- === Admin Job List View (/admin/jobs - Corrected Roles) === -->
+    <!-- ====================================================== -->
+    <section id="admin-jobs">
+        <h1>Admin: Job Management</h1>
+         <div class="placeholder-block">[Search/Filter Controls Placeholder]</div>
+        <table>
+            <thead><tr><th>ID</th><th>Title</th><th>Creator</th><th>Connector</th><th>Budget</th><th>Status</th><th>Created At</th><th>Actions</th></tr></thead>
+            <tbody><tr><td>[uuid]</td><td>[Title]</td><td><a href="#">[Creator Name]</a></td><td><a href="#">[Connector Name]</a></td><td>[Budget]</td><td>[Status]</td><td>[Date]</td><td><a href="#">View</a></td></tr><!-- More rows --></tbody>
+        </table>
+         <div class="placeholder-block">[Pagination Controls]</div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Static Pages (Terms, Privacy, Help) === -->
+    <!-- ====================================================== -->
+     <section id="terms"><h1>Terms of Service</h1><div class="placeholder-block">[Legal Text Placeholder]</div></section>
+     <section id="privacy"><h1>Privacy Policy</h1><div class="placeholder-block">[Legal Text Placeholder]</div></section>
+     <section id="help"><h1>Help / FAQ</h1><div class="placeholder-block">[FAQ Content Placeholder - Q&A format reflecting corrected roles/flows]</div></section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Footer (Standard) === -->
+    <!-- ====================================================== -->
+    <footer> [Standard Footer Placeholder] </footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative/Connect MVP - Component Wireframes</title>
+    <style>
+        /* --- Using the SAME Wireframe Specific CSS --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #333; background-color: #f0f0f0; /* Light grey background to see component boxes */ margin: 0; padding: 20px; }
+        .component-container { background-color: #ffffff; border: 1px solid #dee2e6; padding: 1.5em; margin-bottom: 1.5em; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-radius: 4px; max-width: 600px; /* Limit width for readability */ margin-left: auto; margin-right: auto; }
+        h3, h4 { margin-top: 0; padding-bottom: 0.2em; border-bottom: 1px solid #eee; }
+        p, ul, form, div { margin: 0.5em 0; }
+        a { color: #007bff; text-decoration: none; } a:hover { text-decoration: underline; }
+        button, input, select, textarea { padding: 0.6em; margin: 0.25em 0; font-size: 1em; border: 1px solid #ced4da; border-radius: 4px;}
+        button { background-color: #f0f0f0; border: 1px solid #adb5bd; color: #333; padding: 0.6em 1.2em; cursor: pointer; margin-right: 0.5em; }
+        button:hover { background-color: #d5d5d5; }
+        .button-link { background: none; border: none; color: #007bff; padding: 0; font-size: inherit; cursor: pointer; text-decoration: underline;}
+        .small-text { font-size: 0.85em; color: #6c757d; }
+        .note-text { font-style: italic; color: #6c757d; font-size: 0.9em; }
+        .error-text { color: #dc3545; font-size: 0.85em; font-weight: bold; margin-top: 0.2em;}
+        /* Component Specific Styles */
+        .dropdown-menu { list-style: none; padding: 0.5em; margin: 0; border: 1px solid #ccc; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); min-width: 180px;}
+        .dropdown-menu li { margin-bottom: 0.3em; padding: 0.3em 0.5em;}
+        .dropdown-menu li a { display: block; }
+        .dropdown-menu hr { border-top: 1px solid #eee; margin: 0.5em -0.5em; }
+        .applicant-card { border: 1px solid #ccc; padding: 1em; margin-bottom: 1em; display: flex; gap: 1em; align-items: flex-start; border-radius: 4px;}
+        .applicant-card .avatar { width: 50px; height: 50px; border-radius: 50%; background-color: #ddd; flex-shrink: 0;}
+        .applicant-card .info { flex-grow: 1; }
+        .applicant-card .info strong { font-size: 1.1em; }
+        .applicant-card .info p { margin: 0.2em 0; font-size: 0.9em; }
+        .applicant-card .actions { text-align: right; flex-shrink: 0;}
+        .applicant-card .actions button { font-size: 0.9em; padding: 0.4em 0.8em; margin-left: 0.5em;}
+        .modal-backdrop { position: fixed; /* Basic modal simulation */ top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; }
+        .modal-content { background-color: white; padding: 2em; border-radius: 5px; min-width: 300px; max-width: 500px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 0.5em; margin-bottom: 1em;}
+        .modal-header h3 { margin: 0; border: none; }
+        .modal-footer { text-align: right; border-top: 1px solid #eee; padding-top: 1em; margin-top: 1em;}
+        .tag-input-container { border: 1px solid #ccc; padding: 0.5em; border-radius: 4px; min-height: 40px; }
+        .tag-display span { background: #e9ecef; padding: 0.2em 0.6em; border-radius: 10px; font-size: 0.8em; margin-right: 0.4em; display: inline-block; margin-bottom: 0.3em;}
+        .tag-display span button { background: none; border: none; color: #888; margin-left: 0.3em; cursor: pointer; padding: 0;}
+    </style>
+</head>
+<body>
+
+    <h1>Component Wireframes</h1>
+
+    <!-- ====================================================== -->
+    <!-- === Notification Dropdown Component === -->
+    <!-- ====================================================== -->
+    <section class="component-container">
+        <h3>Component: Notification Dropdown</h3>
+        <p class="note-text">Content shown when user clicks the Bell icon 🔔 in the header.</p>
+        <ul class="dropdown-menu">
+            <li style="font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 0.5em; margin-bottom: 0.5em;">Notifications</li>
+            <!-- Unread Notification Example -->
+            <li style="background-color: #e7f3ff;">
+                <a href="#messages/chatXYZ" style="font-size: 0.9em; display: block;">
+                    <strong>New Message</strong> from [User Name]<br>
+                    <span class="small-text">[Message Preview...] - [Time Ago]</span>
+                </a>
+            </li>
+            <!-- Read Notification Example -->
+            <li>
+                 <a href="#jobs/jobABC/applicants" style="font-size: 0.9em; display: block;">
+                    <strong>New Application</strong> on '[Job Title]'<br>
+                    <span class="small-text">[Connector Name] applied - [Time Ago]</span>
+                </a>
+            </li>
+             <li>
+                 <a href="#jobs/jobDEF" style="font-size: 0.9em; display: block;">
+                    <strong>Payment Received</strong> for '[Job Title]'<br>
+                    <span class="small-text">₹[Amount] Received - [Time Ago]</span>
+                </a>
+            </li>
+             <!-- Add more notification items -->
+            <li><hr></li>
+            <li><a href="#notifications" style="text-align: center; font-size: 0.9em;">View All Notifications</a></li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === User Profile Menu Dropdown Component === -->
+    <!-- ====================================================== -->
+     <section class="component-container">
+        <h3>Component: User Profile Menu Dropdown</h3>
+        <p class="note-text">Content shown when user clicks their Avatar/Name 👤 in the header.</p>
+         <ul class="dropdown-menu">
+            <li><a href="#profile-me">My Profile</a></li>
+            <!-- [IF ROLE = Connector] --><li><a href="#portfolio-connector-view">My Portfolio</a></li><!-- [END IF] -->
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#payment-history">Payment History</a></li>
+            <li><a href="#profile-me-edit">Settings</a></li>
+            <!-- [IF ROLE = Admin] --><li><hr></li><li><a href="#admin-dashboard">Admin Panel</a></li><!-- [END IF] -->
+            <li><hr></li>
+            <li><button type="button" class="button-link">[Logout]</button></li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Applicant Card Component === -->
+    <!-- ====================================================== -->
+    <section class="component-container">
+        <h3>Component: Applicant Card</h3>
+        <p class="note-text">Used in the Creator's view of job applicants (`/jobs/{jobId}/applicants`).</p>
+         <div class="applicant-card">
+            <div class="avatar">[Pic]</div>
+            <div class="info">
+                <strong><a href="#profile/connector123">[Connector Applicant Name]</a></strong> (<span class="small-text">[Connector Role Level]</span>)<br>
+                <div class="tags" style="margin-top: 0.3em;">
+                     <span title="Skill Tag">Premiere Pro</span><span title="Skill Tag">Motion Graphics</span>
+                </div>
+                 <p style="margin-top: 0.5em;"><em>"[Optional application message appears here... brief and concise.]"</em></p>
+                 <p style="margin-top: 0.5em;"><a href="[portfolio_link]" target="_blank" class="button-link small-text">[View External Portfolio Link]</a></p>
+                 <p class="small-text">Applied: [Date/Time]</p>
+            </div>
+            <div class="actions">
+                <!-- Actions available to the Creator viewing this card -->
+                <button type="button" class="button-secondary">[Message]</button>
+                <button type="button" class="button-positive">[Assign Job]</button>
+                 <!-- [Phase 2: Add Shortlist/Reject Actions] -->
+            </div>
+        </div>
+         <!-- Repeat structure for another applicant -->
+         <div class="applicant-card">
+             <div class="avatar">[Pic]</div>
+             <div class="info">
+                 <strong><a href="#profile/connector456">[Another Connector]</a></strong> (<span class="small-text">[Connector Role Level]</span>)<br>
+                 <div class="tags" style="margin-top: 0.3em;"><span>DaVinci Resolve</span></div>
+                 <p class="note-text">[No application message provided]</p>
+                 <p class="small-text">Applied: [Date/Time]</p>
+             </div>
+             <div class="actions">
+                 <button type="button" class="button-secondary">[Message]</button>
+                <button type="button" class="button-positive">[Assign Job]</button>
+             </div>
+         </div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Application Form Modal Component === -->
+    <!-- ====================================================== -->
+     <section class="component-container">
+         <h3>Component: Apply to Job Modal</h3>
+         <p class="note-text">Shown when a Connector clicks 'Apply to Job'. Could be a modal or dedicated section.</p>
+         <!-- Simulating Modal -->
+         <div class="modal-backdrop" style="position: relative; height: auto; background: none;">
+             <div class="modal-content">
+                 <div class="modal-header">
+                     <h3>Apply to: [Job Title Here]</h3>
+                     <button type="button" style="background:none; border:none; font-size: 1.5em; cursor:pointer;">×</button> <!-- Close button -->
+                 </div>
+                 <form action="#job-detail-page" method="post"> <!-- Simulates submission -->
+                     <div>
+                         <label for="apply-message">Introductory Message (Optional, Max 500 chars)</label>
+                         <textarea id="apply-message" name="application_message" rows="4" placeholder="Briefly explain why you're a good fit or ask a clarifying question..."></textarea>
+                     </div>
+                     <p class="small-text">The Creator will see your profile, skills, and portfolio link along with this message.</p>
+                     <div class="modal-footer">
+                         <button type="button" class="button-secondary">[Cancel]</button>
+                         <button type="submit">[Submit Application]</button>
+                     </div>
+                 </form>
+            </div>
+         </div>
+     </section>
+
+    <hr>
+
+     <!-- ====================================================== -->
+    <!-- === Generic Modal Structure Component === -->
+    <!-- ====================================================== -->
+    <section class="component-container">
+         <h3>Component: Generic Confirmation Modal</h3>
+         <p class="note-text">Example structure for confirming actions like cancellation.</p>
+          <!-- Simulating Modal -->
+         <div class="modal-backdrop" style="position: relative; height: auto; background: none;">
+             <div class="modal-content">
+                 <div class="modal-header">
+                     <h3>Confirm Action</h3>
+                      <button type="button" style="background:none; border:none; font-size: 1.5em; cursor:pointer;">×</button>
+                 </div>
+                 <div>
+                    <p>[Are you sure you want to cancel this job posting? This action cannot be undone.]</p>
+                 </div>
+                 <div class="modal-footer">
+                    <button type="button" class="button-secondary">[No, Keep Job]</button>
+                    <button type="button" class="button-danger">[Yes, Cancel Job]</button>
+                 </div>
+            </div>
+         </div>
+     </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Tag Input/Display Component === -->
+    <!-- ====================================================== -->
+    <section class="component-container">
+         <h3>Component: Tag Input & Display</h3>
+         <p class="note-text">Used for Skills (Profile Edit/Job Post) and displaying tags.</p>
+
+         <h4>Tag Input (Example)</h4>
+         <div>
+             <label for="tag-input-example">Enter Skills (comma-separated)</label>
+             <input type="text" id="tag-input-example" placeholder="Premiere Pro, After Effects, Fast Turnaround">
+             <div class="tag-input-container" style="margin-top: 0.5em;">
+                 <!-- Tags would be dynamically added here based on input -->
+                  <span class="tags"><span>Premiere Pro<button>x</button></span></span>
+                  <span class="tags"><span>After Effects<button>x</button></span></span>
+                  <span class="tags"><span>Fast Turnaround<button>x</button></span></span>
+             </div>
+              <p class="small-text">[User types in input, hits comma or Enter, tag appears above. Click 'x' to remove.]</p>
+         </div>
+
+         <h4 style="margin-top: 2em;">Tag Display (Example)</h4>
+         <div class="tags">
+             <span>Premiere Pro</span>
+             <span>Color Grading</span>
+             <span>YouTube Editing</span>
+             <span>Documentary</span>
+             <!-- Display tags passed as props -->
+         </div>
+    </section>
+
+    <hr>
+
+    <!-- ====================================================== -->
+    <!-- === Footer (Standard) === -->
+    <!-- ====================================================== -->
+    <footer> [Standard Footer Placeholder] </footer>
+
+</body>
+</html>

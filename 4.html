@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorHub - Dark Mode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1A1D21;
+            --surface1-dark: #23272C;
+            --surface2-dark: #2C3137;
+            --text-primary-dark: #E6E6E6;
+            --text-secondary-dark: #A9B1BD;
+            --border-dark: #3E444C;
+            --accent-blue: #3B82F6;
+            --green: #22C55E;
+            --green-bg: rgba(34, 197, 94, 0.1);
+            --yellow: #F59E0B;
+            --yellow-bg: rgba(245, 158, 11, 0.1);
+            --red: #EF4444;
+            --red-bg: rgba(239, 68, 68, 0.1);
+            --blue-bg: rgba(59, 130, 246, 0.1);
+            --gray-bg: rgba(156, 163, 175, 0.1);
+            --text-gray: #9CA3AF;
+            --pink: #EC4899;
+            --purple: #A855F7;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            color: var(--text-primary-dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--surface1-dark);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border-dark);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--accent-blue);
+            border-radius: 8px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary-dark);
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        
+        .nav-item a:hover {
+            background-color: var(--surface2-dark);
+            color: var(--text-primary-dark);
+        }
+
+        .nav-item.active a {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .nav-item a svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 12px;
+            color: var(--text-secondary-dark);
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+        }
+
+        .main-header {
+            margin-bottom: 24px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .filter-group p {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .filter-buttons button {
+            background-color: var(--surface2-dark);
+            border: 1px solid var(--border-dark);
+            color: var(--text-secondary-dark);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .filter-buttons button:hover {
+            background-color: var(--surface1-dark);
+            border-color: var(--text-secondary-dark);
+        }
+        
+        .urgent-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .urgent-toggle input {
+            display: none;
+        }
+        
+        .urgent-toggle .switch {
+            width: 36px;
+            height: 20px;
+            background-color: var(--surface2-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .urgent-toggle .switch::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--text-secondary-dark);
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .urgent-toggle input:checked + .switch {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .urgent-toggle input:checked + .switch::before {
+            transform: translateX(16px);
+            background-color: white;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-options span {
+            font-size: 14px;
+            color: var(--text-secondary-dark);
+        }
+
+        .sort-options button {
+            background-color: var(--surface2-dark);
+            border: 1px solid var(--border-dark);
+            color: var(--text-secondary-dark);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .sort-options button.active {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: white;
+        }
+        
+        .sort-options button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* --- Job Grid --- */
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        
+        .job-card {
+            background-color: var(--surface1-dark);
+            border: 1px solid var(--border-dark);
+            border-left-width: 4px;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        /* Card Border Colors */
+        .job-card.status-open { border-left-color: var(--green); }
+        .job-card.status-in-progress { border-left-color: var(--yellow); }
+        .job-card.status-cancelled { border-left-color: var(--text-gray); }
+        .job-card.status-completed { border-left-color: var(--green); }
+        .job-card.status-urgent { border-left-color: var(--yellow); }
+        .job-card.status-overdue { border-left-color: var(--red); }
+
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-right: 16px;
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: var(--text-secondary-dark);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary-dark);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-item svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .meta-item.time-left-urgent { color: var(--yellow); }
+        .meta-item.time-left-overdue { color: var(--red); }
+
+        .card-footer {
+            margin-top: auto;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        /* Status Tags */
+        .tag.status { flex-shrink: 0; }
+        .tag.status-open-bg { background-color: var(--blue-bg); color: var(--accent-blue); }
+        .tag.status-inprogress-bg { background-color: var(--yellow-bg); color: var(--yellow); }
+        .tag.status-completed-bg { background-color: var(--green-bg); color: var(--green); }
+        .tag.status-cancelled-bg { background-color: var(--gray-bg); color: var(--text-gray); }
+
+        /* Length Tags */
+        .tag.length-short { background-color: rgba(168, 85, 247, 0.15); color: var(--purple); }
+        .tag.length-medium { background-color: rgba(236, 72, 153, 0.15); color: var(--pink); }
+        .tag.length-long { background-color: rgba(34, 197, 94, 0.15); color: var(--green); }
+
+        /* --- Notifications Panel --- */
+        .notifications-panel {
+            width: 350px;
+            background-color: var(--surface1-dark);
+            padding: 24px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border-dark);
+        }
+
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .notifications-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .notifications-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .notification-item {
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+        }
+        
+        .notification-item .icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .notification-item p {
+            color: var(--text-primary-dark);
+            margin-bottom: 4px;
+        }
+        
+        .notification-item span {
+            font-size: 12px;
+            color: var(--text-secondary-dark);
+        }
+
+        .notification-item.urgent { background-color: var(--red-bg); }
+        .notification-item.new-job { background-color: var(--yellow-bg); }
+        .notification-item.completed-job { background-color: var(--surface2-dark); }
+        .notification-item.system { background-color: var(--surface2-dark); }
+        .notification-item.feedback { background-color: var(--yellow-bg); }
+
+        .notification-item.urgent .icon { color: var(--red); }
+        .notification-item.new-job .icon { color: var(--yellow); }
+        .notification-item.completed-job .icon { color: var(--text-secondary-dark); }
+        .notification-item.system .icon { color: var(--text-secondary-dark); }
+        .notification-item.feedback .icon { color: var(--yellow); }
+
+        .unread-dot {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+        }
+
+        .notifications-footer {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .notifications-footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .notifications-footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>CreatorHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a></li>
+                <li class="nav-item active"><a href="#">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    My Jobs
+                </a></li>
+                <li><a href="#">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Analytics
+                </a></li>
+                <li><a href="#">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Settings
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                © 2024 CreatorHub
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="filters">
+                    <div class="filter-group">
+                        <p>Job Length</p>
+                        <div class="filter-buttons">
+                            <button>Shortform</button>
+                            <button>Mediumform</button>
+                            <button>Longform</button>
+                        </div>
+                    </div>
+                    <div class="sort-options">
+                        <span>Sort by:</span>
+                        <button class="active">Posted Date 
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path></svg>
+                        </button>
+                        <button>Deadline</button>
+                    </div>
+                </div>
+                 <div class="filters" style="margin-top: 20px;">
+                    <div class="filter-group">
+                        <p>Job Status</p>
+                        <div class="filter-buttons">
+                            <button>Open</button>
+                            <button>In Progress</button>
+                            <button>Completed</button>
+                            <button>Cancelled</button>
+                        </div>
+                    </div>
+                    <label class="urgent-toggle">
+                        <input type="checkbox">
+                        <span class="switch"></span>
+                        Show Urgent Jobs Only
+                    </label>
+                </div>
+            </header>
+
+            <div class="job-grid">
+                <!-- Job Card 1 -->
+                <article class="job-card status-open">
+                    <div class="card-header">
+                        <h3>Podcast Audio Cleanup - Medium Length</h3>
+                        <span class="tag status status-open-bg">Open</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Editing and mastering for a 30-min podcast episode. Remove background noise and balance levels.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 6/8/2025
+                            </div>
+                            <div class="meta-item time-left-urgent">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                70 hours left
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-medium">Mediumform</span>
+                    </div>
+                </article>
+
+                <!-- Job Card 2 -->
+                <article class="job-card status-in-progress">
+                    <div class="card-header">
+                        <h3>SEO Content Strategy - Medium</h3>
+                        <span class="tag status status-inprogress-bg">In Progress</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Develop a 3-month content strategy focusing on SEO keywords for a startup in the fintech space.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 6/8/2025
+                            </div>
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                14 days left
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-medium">Mediumform</span>
+                    </div>
+                </article>
+                
+                <!-- Job Card 3 -->
+                <article class="job-card status-urgent">
+                    <div class="card-header">
+                        <h3>Urgent: Video Editing for Social Campaign</h3>
+                        <span class="tag status status-open-bg">Open</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Quick turnaround needed for a 15s social media ad. Focus on dynamic cuts and engaging visuals.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 6/7/2025
+                            </div>
+                            <div class="meta-item time-left-urgent">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                20 hours left
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-short">Shortform</span>
+                    </div>
+                </article>
+
+                <!-- Job Card 4 -->
+                <article class="job-card status-open">
+                    <div class="card-header">
+                        <h3>Illustration Set for Children's Book</h3>
+                        <span class="tag status status-open-bg">Open</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Create a set of 10 color illustrations for a new children's book. Style to be whimsical.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 6/6/2025
+                            </div>
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                60 days left
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-long">Longform</span>
+                    </div>
+                </article>
+
+                <!-- Job Card 5 -->
+                <article class="job-card status-in-progress">
+                    <div class="card-header">
+                        <h3>Longform Documentary Script Writing</h3>
+                        <span class="tag status status-inprogress-bg">In Progress</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Detailed research and script development for a 60-min documentary on renewable energy.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 6/4/2025
+                            </div>
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                90 days left
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-long">Longform</span>
+                    </div>
+                </article>
+
+                <!-- Job Card 6 -->
+                <article class="job-card status-overdue">
+                    <div class="card-header">
+                        <h3>Overdue: Graphic Design for Event Poster</h3>
+                        <span class="tag status status-inprogress-bg">In Progress</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Design a vibrant and informative poster for an upcoming local music festival. This was due yesterday.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 6/2/2025
+                            </div>
+                            <div class="meta-item time-left-overdue">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Overdue by 2 days
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-short">Shortform</span>
+                    </div>
+                </article>
+                
+                <!-- Job Card 7 -->
+                <article class="job-card status-cancelled">
+                    <div class="card-header">
+                        <h3>Cancelled: Website Redesign Project</h3>
+                        <span class="tag status status-cancelled-bg">Cancelled</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Full website redesign project for a local bakery. Client has paused the project indefinitely.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 5/25/2025
+                            </div>
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                30 days left
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-long">Longform</span>
+                    </div>
+                </article>
+
+                <!-- Job Card 8 -->
+                <article class="job-card status-completed">
+                    <div class="card-header">
+                        <h3>Completed: Blog Post Series (5 articles)</h3>
+                        <span class="tag status status-completed-bg">Completed</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Wrote and submitted a series of 5 engaging tech blog posts on AI trends.</p>
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Posted: 5/10/2025
+                            </div>
+                            <div class="meta-item time-left-overdue">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Overdue by 11 days
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag length-medium">Mediumform</span>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- Notifications Panel -->
+        <aside class="notifications-panel">
+            <header class="notifications-header">
+                <h2>Notifications</h2>
+            </header>
+            <ul class="notifications-list">
+                <li class="notification-item urgent">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <div>
+                        <p>Job "Urgent: Video Editing" has less than 24 hours remaining.</p>
+                        <span>04:26 PM - 6/9/2025</span>
+                    </div>
+                    <div class="unread-dot"></div>
+                </li>
+                 <li class="notification-item new-job">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <div>
+                        <p>New job "Illustration Set" posted.</p>
+                        <span>03:36 PM - 6/9/2025</span>
+                    </div>
+                     <div class="unread-dot"></div>
+                </li>
+                <li class="notification-item completed-job">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div>
+                        <p>Job "Completed: Blog Post Series" marked as complete by client.</p>
+                        <span>11:36 AM - 6/9/2025</span>
+                    </div>
+                </li>
+                <li class="notification-item system">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div>
+                        <p>System maintenance scheduled for tonight at 2 AM.</p>
+                        <span>04:36 AM - 6/9/2025</span>
+                    </div>
+                </li>
+                <li class="notification-item feedback">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <div>
+                        <p>Client feedback received for "Longform Documentary Script".</p>
+                        <span>04:06 PM - 6/9/2025</span>
+                    </div>
+                    <div class="unread-dot"></div>
+                </li>
+            </ul>
+            <footer class="notifications-footer">
+                <a href="#">Mark all as read</a>
+            </footer>
+        </aside>
+    </div>
+</body>
+</html>

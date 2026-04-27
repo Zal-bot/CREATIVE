@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --border-color: #333333;
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0a0;
+            --green: #10B981;
+            --red: #EF4444;
+            --yellow: #F59E0B;
+            --purple: #8B5CF6;
+            --pink: #EC4899;
+            --navbar-bg: #111224;
+            --blue: #3B82F6;
+            --cyan: #0E7490;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background-color: var(--navbar-bg);
+            border-bottom: 1px solid #2c2d3c;
+        }
+
+        .navbar-logo a {
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #d8b4fe;
+            background: linear-gradient(90deg, #d8b4fe, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            text-shadow: 0 0 5px rgba(216, 180, 254, 0.4), 0 0 10px rgba(167, 139, 250, 0.3);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a:hover {
+            color: var(--purple);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dashboard {
+            color: #c4b5fd;
+            border: 2px solid #6d28d9;
+            box-shadow: 0 0 8px rgba(109, 40, 217, 0.5);
+        }
+
+        .btn-dashboard:hover {
+             background-color: rgba(109, 40, 217, 0.2);
+        }
+
+        .btn-logout {
+            color: white;
+            background-image: linear-gradient(to right, var(--pink), var(--purple));
+            border: none;
+        }
+        
+        .btn-logout:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+        }
+
+        /* --- Main Content Layout --- */
+        .container {
+            max-width: 1600px; /* Increased max-width for two columns */
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px; /* Main content and sidebar */
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+            background-image: linear-gradient(to right, var(--pink), var(--purple));
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            text-decoration: none;
+            opacity: 0.9;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        /* --- Job Details & Applications (Left Column) --- */
+        .job-details-card {
+            margin-bottom: 2.5rem;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        h1.main-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-weight: 500;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .status-open {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--green);
+        }
+
+        .job-meta {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .skill-pill {
+            background: linear-gradient(90deg, #5c67e8, #864efd);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #e0e0ff;
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-description p, .job-responsibilities ul {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .job-responsibilities ul { padding-left: 20px; }
+        .job-responsibilities li { margin-bottom: 8px; }
+
+        h2.applications-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .application-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-initials {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .initials-aw { background-color: var(--purple); }
+        .initials-bb { background-color: var(--cyan); }
+        .initials-cb { background-color: var(--red); }
+        .initials-dp { background-color: var(--yellow); }
+
+        .app-info { flex-grow: 1; }
+        .app-name { font-weight: 600; color: var(--text-primary); margin: 0; }
+        .app-email { color: var(--text-secondary); font-size: 12px; margin: 2px 0 0 0; }
+
+        .status-pending { background-color: #D97706; color: #000; }
+        .status-accepted { background-color: #059669; color: #fff; }
+        .status-rejected { background-color: #DC2626; color: #fff; }
+
+        .app-body p { margin: 0; color: var(--text-secondary); line-height: 1.5; }
+        .app-body strong { color: var(--text-primary); font-weight: 500; }
+
+        .app-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 1rem; }
+        
+        .action-btn { padding: 8px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+        .action-btn:hover { opacity: 0.85; }
+        .btn-accept { background-color: var(--green); color: #fff; }
+        .btn-reject { background-color: var(--red); color: #fff; }
+        .btn-pending { background-color: var(--yellow); color: #000; }
+
+        /* --- Messages Sidebar (Right Column) --- */
+        .messages-sidebar {
+             position: sticky;
+             top: 2rem;
+        }
+        
+        .messages-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 1.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        
+        .message-item:hover {
+            opacity: 0.8;
+        }
+
+        .msg-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .initials-sm { background-color: var(--pink); }
+        .initials-dl { background-color: #2C3E50; }
+        .initials-ec { background-color: var(--purple); }
+        .initials-mb { background-color: var(--blue); }
+
+        .msg-content {
+            flex-grow: 1;
+        }
+
+        .msg-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .msg-preview {
+            color: var(--text-secondary);
+            margin: 4px 0 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .messages-sidebar {
+                position: static;
+                top: auto;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .navbar-links {
+                order: 1;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-logo">
+            <a href="#">Creative | Connect</a>
+        </div>
+        <nav class="navbar-links">
+            <a href="#">How It Works</a>
+            <a href="#">Features</a>
+        </nav>
+        <div class="navbar-actions">
+            <a href="#" class="navbar-btn btn-dashboard">Dashboard</a>
+            <a href="#" class="navbar-btn btn-logout">Log Out</a>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <!-- Left Column -->
+        <div class="main-content-column">
+            <a href="#" class="back-link">← Back to My Jobs</a>
+
+            <section class="job-details-card card">
+                <h1 class="main-title">Manage Applications for: Senior Video Editor - Freelance Project</h1>
+                
+                <div class="job-header">
+                    <h2 class="job-title">Senior Video Editor - Freelance Project</h2>
+                    <span class="status-badge status-open">Open</span>
+                </div>
+
+                <div class="job-meta">
+                    <p><strong>Budget Range:</strong> $3000 - $5000</p>
+                    <p><strong>Skills Required:</strong></p>
+                    <div class="skills-container">
+                        <span class="skill-pill">Premiere</span>
+                        <span class="skill-pill">After Effects</span>
+                        <span class="skill-pill">Color Grading</span>
+                        <span class="skill-pill">Storytelling</span>
+                    </div>
+                </div>
+
+                <div class="job-description">
+                    <h3 class="section-title">Description:</h3>
+                    <p>We are looking for a highly skilled Senior Video Editor for an exciting freelance project. The ideal candidate will have a strong portfolio showcasing creative storytelling and technical proficiency in Adobe's Creative Suite. This project involves editing a series of short promotional videos for a new tech product.</p>
+                </div>
+
+                <div class="job-responsibilities">
+                    <h3 class="section-title">Key Responsibilities:</h3>
+                    <ul>
+                        <li>Edit raw footage into polished, engaging videos.</li>
+                        <li>Implement color correction and grading.</li>
+                        <li>Add motion graphics and visual effects as needed.</li>
+                        <li>Collaborate with the creative team to ensure vision alignment.</li>
+                        <li>Deliver final videos in various formats for web and social media.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <h2 class="applications-title">Applications Received (4)</h2>
+
+            <section class="applications-grid">
+                 <article class="application-card card">
+                    <header class="app-header">
+                        <div class="app-initials initials-aw">AW</div>
+                        <div class="app-info">
+                            <p class="app-name">Alice Wonderland</p>
+                            <p class="app-email">alice@example.com</p>
+                        </div>
+                        <span class="status-badge status-pending">Pending</span>
+                    </header>
+                    <div class="app-body">
+                        <p><strong>Proposed Offer:</strong> $3000</p>
+                        <p>I'm very excited about this opportunity and believe my skills in narrative storytelling and advanced color grading make me a strong candidate. My portfolio...</p>
+                    </div>
+                    <footer class="app-actions">
+                        <button class="action-btn btn-accept">Accept</button>
+                        <button class="action-btn btn-reject">Reject</button>
+                        <button class="action-btn btn-pending">Set to Pending</button>
+                    </footer>
+                </article>
+
+                <article class="application-card card">
+                    <header class="app-header">
+                        <div class="app-initials initials-bb">BB</div>
+                        <div class="app-info">
+                            <p class="app-name">Bob The Builder</p>
+                            <p class="app-email">bob@example.com</p>
+                        </div>
+                        <span class="status-badge status-accepted">Accepted</span>
+                    </header>
+                    <div class="app-body">
+                        <p><strong>Proposed Offer:</strong> $5000</p>
+                        <p>Can we fix it? Yes, we can! My expertise in After Effects and motion graphics, combined with a keen eye for detail, will ensure your promotional videos a...</p>
+                    </div>
+                    <footer class="app-actions">
+                        <button class="action-btn btn-accept">Accept</button>
+                        <button class="action-btn btn-reject">Reject</button>
+                        <button class="action-btn btn-pending">Set to Pending</button>
+                    </footer>
+                </article>
+
+                <article class="application-card card">
+                    <header class="app-header">
+                        <div class="app-initials initials-cb">CB</div>
+                        <div class="app-info">
+                            <p class="app-name">Charlie Brown</p>
+                            <p class="app-email">charlie@example.com</p>
+                        </div>
+                        <span class="status-badge status-rejected">Rejected</span>
+                    </header>
+                    <div class="app-body">
+                        <p><strong>Proposed Offer:</strong> $3200</p>
+                        <p>Good grief! I'd love to work on this project. While my primary experience is in documentary filmmaking, I'm eager to expand into promotional content and...</p>
+                    </div>
+                    <footer class="app-actions">
+                        <button class="action-btn btn-accept">Accept</button>
+                        <button class="action-btn btn-reject">Reject</button>
+                        <button class="action-btn btn-pending">Set to Pending</button>
+                    </footer>
+                </article>
+
+                <article class="application-card card">
+                    <header class="app-header">
+                        <div class="app-initials initials-dp">DP</div>
+                        <div class="app-info">
+                            <p class="app-name">Diana Prince</p>
+                            <p class="app-email">diana@example.com</p>
+                        </div>
+                        <span class="status-badge status-pending">Pending</span>
+                    </header>
+                    <div class="app-body">
+                        <p><strong>Proposed Offer:</strong> $5500</p>
+                        <p>My skills in video editing are unparalleled. I can deliver a superior product.</p>
+                    </div>
+                    <footer class="app-actions">
+                        <button class="action-btn btn-accept">Accept</button>
+                        <button class="action-btn btn-reject">Reject</button>
+                        <button class="action-btn btn-pending">Set to Pending</button>
+                    </footer>
+                </article>
+            </section>
+        </div>
+
+        <!-- Right Column (New Messages Sidebar) -->
+        <aside class="messages-sidebar card">
+            <h2 class="messages-title">Messages</h2>
+            <div class="message-list">
+                <div class="message-item">
+                    <div class="msg-avatar initials-sm">SM</div>
+                    <div class="msg-content">
+                        <p class="msg-name">Sarah Miller</p>
+                        <p class="msg-preview">Hi there! How can I help you today?</p>
+                    </div>
+                </div>
+                 <div class="message-item">
+                    <div class="msg-avatar initials-dl">DL</div>
+                    <div class="msg-content">
+                        <p class="msg-name">David Lee</p>
+                        <p class="msg-preview">Sure, I'll be there in 10 minutes.</p>
+                    </div>
+                </div>
+                 <div class="message-item">
+                    <div class="msg-avatar initials-ec">EC</div>
+                    <div class="msg-content">
+                        <p class="msg-name">Emily Chen</p>
+                        <p class="msg-preview">Let's schedule a meeting for next week.</p>
+                    </div>
+                </div>
+                 <div class="message-item">
+                    <div class="msg-avatar initials-mb">MB</div>
+                    <div class="msg-content">
+                        <p class="msg-name">Michael Brown</p>
+                        <p class="msg-preview">Thanks for the update!</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+</body>
+</html>

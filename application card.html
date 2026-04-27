@@ -1,0 +1,355 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --bg-page: #0D0D0F; /* Very dark background, almost black like original image */
+    --bg-card: #1A1D2B; /* Dark desaturated blue for cards, from original image */
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A3A8; /* Lighter gray for less emphasis text */
+    --text-label: #BCC0C4;     /* For labels like "Budget Range:" */
+
+    --skill-tag-bg: #3B478F; /* Muted blue/purple for skill tags from original image */
+    --skill-tag-text: #FFFFFF;
+
+    --green-status: #28A745;   /* Green for "Open", "Accepted" status & Accept button */
+    --red-status: #DC3545;     /* Red for "Rejected" status & Reject button */
+    --yellow-status: #FFC107;  /* Yellow for "Pending" status & Set to Pending button */
+    --text-on-dark-button: #FFFFFF; /* Text color for green/red buttons */
+    --text-on-yellow-button: #212529; /* Dark text for yellow buttons for visibility */
+
+    --initials-aw: #7B1FA2; /* Purple */
+    --initials-bb: #0277BD; /* Blue */
+    --initials-cb: #C62828; /* Darker Red */
+    --initials-dp: #558B2F; /* Green */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+a {
+    color: var(--text-secondary); /* Adjusted back-link color */
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+    margin-top: 0;
+    color: var(--text-primary);
+}
+
+/* Main page title - highlight is same color as title */
+h1 .job-title-highlight {
+    color: var(--text-primary);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+.back-link:hover {
+    color: var(--text-primary);
+}
+
+
+/* --- Job Details Card --- */
+.job-details-card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    /* Removed box-shadow for a flatter look like the original image */
+}
+
+.job-details-card h2 {
+    font-size: 1.6em; /* Slightly smaller to match original image */
+    margin-bottom: 15px; /* More space below title */
+    font-weight: 500;
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Align status badge with title */
+    margin-bottom: 25px;
+}
+
+.job-meta {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Increased gap */
+}
+
+.meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.meta-label {
+    font-weight: 400; /* Normal weight */
+    color: var(--text-label);
+    min-width: 120px;
+    font-size: 0.95em;
+}
+.meta-item > span:not(.meta-label) { /* Target the value span */
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95em;
+}
+
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background-color: var(--skill-tag-bg);
+    color: var(--skill-tag-text);
+    padding: 5px 12px; /* Adjusted padding */
+    border-radius: 4px; /* Less rounded, more like original */
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.job-description h3 { /* "Description:", "Key Responsibilities:" */
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: var(--text-label); /* Label color */
+    font-weight: 400; /* Normal weight */
+    font-size: 1em;
+}
+
+.job-description p,
+.job-description ul {
+    color: var(--text-secondary);
+    font-size: 0.9em; /* Slightly smaller text for description details */
+}
+
+.job-description ul {
+    list-style-position: outside;
+    padding-left: 18px; /* Adjust for bullet alignment */
+}
+.job-description li {
+    margin-bottom: 6px;
+}
+
+/* --- Status Badges (Open, Pending, Accepted, Rejected) --- */
+.status-badge {
+    padding: 4px 10px; /* Slightly smaller badges */
+    border-radius: 12px; /* Pill shape for status badges */
+    font-size: 0.75em;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: var(--text-on-dark-button); /* Default white text */
+    white-space: nowrap;
+    text-align: center;
+}
+
+.status-badge.open,
+.status-badge.accepted {
+    background-color: var(--green-status);
+}
+
+.status-badge.pending {
+    background-color: var(--yellow-status);
+    color: var(--text-on-yellow-button); /* Dark text for yellow badge */
+}
+
+.status-badge.rejected {
+    background-color: var(--red-status);
+}
+
+/* --- Applications Section --- */
+.applications-section h2 {
+    margin-bottom: 20px;
+    font-size: 1.4em; /* Slightly smaller */
+    font-weight: 500;
+}
+
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Adjusted min-width */
+    gap: 20px;
+}
+
+.application-card {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Increased gap */
+    /* Removed box-shadow for a flatter look */
+}
+
+.applicant-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.applicant-initials-badge {
+    width: 38px; /* Slightly smaller */
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--text-primary);
+    flex-shrink: 0;
+    font-size: 0.9em;
+}
+.applicant-initials-badge.aw { background-color: var(--initials-aw); }
+.applicant-initials-badge.bb { background-color: var(--initials-bb); }
+.applicant-initials-badge.cb { background-color: var(--initials-cb); }
+.applicant-initials-badge.dp { background-color: var(--initials-dp); }
+
+
+.applicant-info h4 { /* Applicant Name */
+    margin-bottom: 2px;
+    font-size: 1.05em;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.applicant-email {
+    font-size: 0.8em;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.application-card .status-badge {
+    margin-left: auto; /* Pushes badge to the right */
+}
+
+.proposed-offer {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+.proposed-offer strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.cover-letter-snippet {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: calc(1.5em * 3);
+}
+
+.action-buttons {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    gap: 10px; /* Increased gap between buttons */
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 7px 14px; /* Adjusted padding */
+    border: none;
+    border-radius: 4px; /* Less rounded, like original image buttons */
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    font-size: 0.85em; /* Slightly smaller button text */
+    flex-grow: 1; /* Make buttons take available space if needed */
+    text-align: center;
+}
+.btn:hover {
+    opacity: 0.85;
+}
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-accept {
+    background-color: var(--green-status);
+    color: var(--text-on-dark-button);
+}
+
+.btn-reject {
+    background-color: var(--red-status);
+    color: var(--text-on-dark-button);
+}
+
+.btn-set-pending {
+    background-color: var(--yellow-status);
+    color: var(--text-on-yellow-button);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .job-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .meta-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .meta-label {
+        min-width: auto;
+    }
+    .applications-grid {
+        grid-template-columns: 1fr;
+    }
+    .action-buttons {
+        gap: 8px;
+    }
+    .btn {
+         /* Allow buttons to take natural width in column, or set specific width if desired */
+        flex-grow: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.5em; /* Adjusted sizes for mobile */
+    }
+    .job-details-card h2 {
+        font-size: 1.3em;
+    }
+    .applications-section h2 {
+        font-size: 1.2em;
+    }
+    .action-buttons {
+        flex-direction: column; /* Stack buttons in cards */
+    }
+    .btn {
+        width: 100%; /* Full width buttons when stacked */
+    }
+}
